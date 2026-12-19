@@ -4,8 +4,13 @@ import Layout from "@layouts/Layout.astro";
 import PageHeading from "@components/PageHeading.astro";
 import Window from "@components/Window.astro";
 import { Image } from "astro:assets";
-import { career } from "../data/career";
-import avatar from "@images/img-avatar.png";
+import type { ImageMetadata } from "astro";
+import { career, profile } from "../site.config";
+
+// アバターは src/site.config.ts の profile.avatar（src/images/ のファイル名）で選ぶ
+const images = import.meta.glob<{ default: ImageMetadata }>("../images/*.{png,jpg,jpeg,webp}", { eager: true });
+const avatar = images[`../images/${profile.avatar}`]?.default;
+if (!avatar) throw new Error(`アバターの画像が見つかりません: src/images/${profile.avatar}`);
 
 const toJa = (ym: string) => `${ym.slice(0, 4)}年${Number(ym.slice(5))}月`;
 
@@ -19,16 +24,16 @@ const fakeHash = (s: string) => {
 const log = [...career].reverse();
 ---
 
-<Layout title="経歴 | techpanda" description="Koki Miyakubo の経歴。" width="narrow" bg="globe">
+<Layout title="経歴" description={`${profile.name} の経歴。`} width="narrow" bg="globe">
   <PageHeading command="git log --graph" title="経歴" />
 
   <div data-seq>
     <div class="who glass" data-step="show">
-      <Image src={avatar} alt="Koki Miyakubo のアバター" width={128} height={128} class="who__avatar" />
+      <Image src={avatar} alt={`${profile.name} のアバター`} width={128} height={128} class="who__avatar" />
       <div class="who__text">
         <p class="who__line" aria-hidden="true"><span class="tk-com">$ git config user.name</span></p>
-        <p class="who__name">Koki Miyakubo</p>
-        <p class="who__role">Frontend Engineer <span class="who__at">@ Tokyo</span></p>
+        <p class="who__name">{profile.name}</p>
+        <p class="who__role">{profile.role} <span class="who__at">@ {profile.location}</span></p>
       </div>
     </div>
 

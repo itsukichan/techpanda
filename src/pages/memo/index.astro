@@ -3,15 +3,16 @@ import Layout from "@layouts/Layout.astro";
 import PageHeading from "@components/PageHeading.astro";
 import PostList from "@components/PostList.astro";
 import { getPosts } from "@libs/content";
+import { profile } from "../../site.config";
 
 const posts = await getPosts();
 ---
 
-<Layout title="最近のテック記事 | techpanda" description="Koki Miyakubo のテック記事の一覧。">
-  <PageHeading command="ls -t posts | fzf" title="最近のテック記事" />
+<Layout title="備忘録" description={`${profile.name} の備忘録。作りながら気づいたことを書き留めた記事の一覧。`}>
+  <PageHeading command="ls -t memo | fzf" title="備忘録" />
   <div data-seq>
     <div data-step="show">
-      <PostList posts={posts} step />
+      <PostList posts={posts} step search />
     </div>
   </div>
 </Layout>

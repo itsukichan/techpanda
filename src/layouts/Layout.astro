@@ -2,17 +2,19 @@
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import AsciiBackground from "@components/AsciiBackground.astro";
+import { profile, site } from "../site.config";
 
 import "../styles/global.css";
 
 export interface Props {
-  title: string;
+  /** ページの名前。「名前 | サイト名」の形にする。ホームでは渡さない（「サイト名 | 持ち主の名前」になる） */
+  title?: string;
   description?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
   ogType?: "website" | "article";
-  // 検索エンジンに載せるかは未確認（_doc/open-questions.md）。決まるまで旧サイトと同じく載せない
+  // 検索エンジンに載せないか。既定は src/site.config.ts の site.noindex
   noindex?: boolean;
   // 本文の幅。読み物は narrow
   width?: "narrow" | "wide";
@@ -21,18 +23,19 @@ export interface Props {
 }
 
 const {
-  title,
-  description = "フロントエンドエンジニア Koki Miyakubo のポートフォリオ。テック記事・作品・経歴。",
+  title: pageTitle,
+  description = site.description,
   ogTitle,
   ogDescription,
   ogImage,
   ogType = "website",
-  noindex = true,
+  noindex = site.noindex,
   width = "wide",
   bg = "typing",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://techpanda.netlify.app");
+const title = pageTitle ? `${pageTitle} | ${site.name}` : `${site.name} | ${profile.name}`;
+const siteUrl = Astro.site ?? new URL(site.url);
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const metaTitle = ogTitle ?? title;
 const metaDescription = ogDescription ?? description;
@@ -47,7 +50,10 @@ const metaDescription = ogDescription ?? description;
     <meta name="theme-color" content="#0a0c18" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.ico" />
+    <!-- 持ち主のパンダのロゴ（src/images/logo.svg）を、サイトの色で塗ったもの -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
 
@@ -56,7 +62,7 @@ const metaDescription = ogDescription ?? description;
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     {ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).toString()} />}
-    <meta property="og:site_name" content="techpanda" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
 

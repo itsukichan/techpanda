@@ -56,7 +56,9 @@ Claude Code・Codex など**全エージェント共通の指示書**（毎タ�
 詳しい理由は `_doc/decisions.md`。
 
 - 土台は今の **Astro 5 + Tailwind CSS 3** を引き継ぐ。ドメイン（techpanda.netlify.app）と Netlify の公開は変えない
+- Node は 24 系（`.nvmrc`。Netlify もこれを読む）。依存パッケージを足したり上げたりしたら `npm audit` を見る。残している指摘と理由は `_doc/decisions.md`
 - 記事は Markdown で、Astro の Content Collections（`src/content/`）に置く
+- 持ち主の情報（名前・肩書き・紹介文・アバター・リンク・経歴・背景の地球の始点と終点）とサイト名・URL・noindex は `src/site.config.ts` に集めてある。ページやスクリプトに直接書かず、ここから読む
 - **HTML と CSS でできることは JS にしない**（dialog・popover・`@starting-style`・Scroll-driven Animations・`linear()` など）。アニメーションのライブラリは、素の JS で足りないと分かってから入れる
 - 演出（タイピング・ASCII アニメーション）は**飾り**。中身は最初から HTML にあり、JS が動かなくても・`prefers-reduced-motion` でも全部読める。背景は `aria-hidden`、画面外やタブが裏にあるときは止める
 - 外部の埋め込みタグ（ASCII Magic など）や CDN は外部接続にあたる。入れる前に所有者に確認する

@@ -136,6 +136,8 @@
     width: 0.62em;
     height: 1.15em;
     margin-left: 1px;
+    /* 行の幅に数えない（カーソルの分だけ行が折り返して、下の要素が動かないように） */
+    margin-right: calc(-0.62em - 1px);
     vertical-align: text-bottom;
     background: var(--text);
     animation: caret-blink 1.05s steps(1) infinite;
@@ -187,7 +189,8 @@ html.motion [data-print].is-printed > * {
   transition:
     opacity 0.25s var(--ease-out),
     transform 0.25s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * var(--line-ms, 55ms));
+  /* 長い一覧でも出し終わるまで待たせないよう、遅らせるのは12行目まで */
+  transition-delay: calc(min(var(--i, 0), 12) * var(--line-ms, 55ms));
 }
 
 @media (prefers-reduced-motion: reduce) {

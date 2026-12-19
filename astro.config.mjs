@@ -1,10 +1,12 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import compress from "astro-compress";
+import { site } from "./src/site.config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://techpanda.netlify.app/",
+  // 公開する URL は src/site.config.ts の site.url
+  site: `${site.url}/`,
   integrations: [
     tailwind({
       config: { applyBaseStyles: false },

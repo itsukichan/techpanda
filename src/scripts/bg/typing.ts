@@ -2,6 +2,7 @@
 // ヒーローでコードが打たれると、その文字のキーが沈んで光る（terminal.ts が送る "term:key" を受ける）
 // 打たれていない間は、ひとりでにゆっくり打ち続ける
 // キーの上面と手前の面だけを、平面との交わりで描く（キーの数だけ箱を調べるより軽い）
+import { profile } from "../../site.config";
 import { COLS, ROWS, lookAt, newFrame, rayDir, shade, span, toScreen, type Frame, type Scene, type V3 } from "./common";
 
 type Cap = { row: number; x0: number; x1: number; label: string; chars: string[] };
@@ -47,7 +48,7 @@ const LIGHT: V3 = (() => {
   return [v[0] / n, v[1] / n, v[2] / n];
 })();
 
-const IDLE_TEXT = 'const koki = { name: "Koki Miyakubo" }; render(koki);\n';
+const IDLE_TEXT = `const ${profile.handle} = { name: "${profile.name}" }; render(${profile.handle});\n`;
 
 /** その位置にあるキー（すき間なら null） */
 const capAt = (x: number, z: number): Cap | null => {

@@ -12,8 +12,8 @@ tags: [Astro, Markdown]
 Astro 5 では `src/content.config.ts` でコレクションを定義します。`glob()` ローダーで読み込むファイルを指定し、Front Matter の形を zod のスキーマで決めます。
 
 ```ts
-const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/posts" }),
+const memo = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/memo" }),
   schema: z.object({
     title: z.string(),
     pubDate: z.coerce.date(),
@@ -29,7 +29,7 @@ const posts = defineCollection({
 `getCollection()` の第2引数で絞り込みます。開発中（`import.meta.env.DEV`）だけ下書きも出すと、書きかけの記事を実際の画面で確かめられます。
 
 ```ts
-const posts = await getCollection("posts", ({ data }) => import.meta.env.DEV || !data.draft);
+const posts = await getCollection("memo", ({ data }) => import.meta.env.DEV || !data.draft);
 ```
 
 ## やってみて

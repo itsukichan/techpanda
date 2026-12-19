@@ -16,16 +16,17 @@ const minutes = readingMinutes(post.body);
 const toc = headings.filter((h) => h.depth === 2);
 ---
 
-<Layout title={`${title} | techpanda`} description={description} ogType="article" width="narrow">
+<Layout title={title} description={description} ogType="article" width="narrow">
   <article class="post">
     <header class="post__head" data-seq>
       <p class="post__cmd" aria-hidden="true">
-        <span class="ps1"><span class="ps1-path">~/posts</span> <span class="ps1-mark">❯</span></span>
+        <span class="ps1"><span class="ps1-path">~/memo</span> <span class="ps1-mark">❯</span></span>
         <span data-step="type" data-speed="22">cat {post.id}.md</span>
       </p>
 
-      <dl class="fm" data-step="show" data-lines>
-        <div class="fm__rule" aria-hidden="true">---</div>
+      <div class="fm">
+        <p class="fm__rule" aria-hidden="true" data-step="show" data-ms="60">---</p>
+        <dl class="fm__list" data-step="show" data-lines>
         <div><dt>date</dt><dd><time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></dd></div>
         {updatedDate && <div><dt>updated</dt><dd><time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time></dd></div>}
         <div><dt>read</dt><dd>約{minutes}分</dd></div>
@@ -34,14 +35,15 @@ const toc = headings.filter((h) => h.depth === 2);
             <dt>tags</dt>
             <dd class="fm__tags">
               {tags.map((tag) => (
-                <span>#{tag}</span>
+                <a href={`/memo/?q=${encodeURIComponent(`#${tag}`)}`} aria-label={`タグ「${tag}」の備忘録を探す`}>#{tag}</a>
               ))}
             </dd>
           </div>
         )}
         {draft && <div><dt>draft</dt><dd class="fm__draft">true（本番のサイトには出ません）</dd></div>}
-        <div class="fm__rule" aria-hidden="true">---</div>
-      </dl>
+        </dl>
+        <p class="fm__rule" aria-hidden="true" data-step="show" data-ms="60">---</p>
+      </div>
 
       <h1 class="post__title" data-step="scramble">{title}</h1>
       <p class="post__lead" data-step="show">{description}</p>
@@ -68,12 +70,12 @@ const toc = headings.filter((h) => h.depth === 2);
   </article>
 
   <p class="post__back">
-    <a href="/posts/" class="link">記事の一覧へ戻る</a>
+    <a href="/memo/" class="link">備忘録の一覧へ戻る</a>
   </p>
 
   <div class="statusline" slot="after" aria-hidden="true">
     <span class="statusline__mode">NORMAL</span>
-    <span class="statusline__file">posts/{post.id}.md</span>
+    <span class="statusline__file">memo/{post.id}.md</span>
     <span class="statusline__ft">markdown</span>
     <span class="statusline__pct"></span>
     <span class="statusline__bar"></span>
@@ -100,7 +102,7 @@ const toc = headings.filter((h) => h.depth === 2);
     font-size: 13px;
     line-height: 1.8;
   }
-  .fm div {
+  .fm__list div {
     display: flex;
     flex-wrap: wrap;
     gap: 0 1ch;
@@ -123,8 +125,13 @@ const toc = headings.filter((h) => h.depth === 2);
     flex-wrap: wrap;
     gap: 0 1.2ch;
   }
-  .fm__tags span {
+  .fm__tags a {
     color: var(--violet);
+    text-decoration: none;
+  }
+  .fm__tags a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .fm__draft {
     color: var(--amber);
@@ -387,6 +394,13 @@ const toc = headings.filter((h) => h.depth === 2);
     right: 14px;
     font-size: 12px;
     color: var(--dim);
+  }
+  /* 配色（Shiki の tokyo-night）のうち、背景に対して 4.5:1 に届かない色だけ、同じ色味で明るくする */
+  .article-body pre span[style*="#51597d" i] {
+    color: #7f88b0 !important; /* コメント 2.5:1 → 4.9:1 */
+  }
+  .article-body pre span[style*="#ba3c97" i] {
+    color: #e06cc0 !important; /* 3.4:1 → 5.8:1 */
   }
   .article-body img {
     border-radius: 8px;

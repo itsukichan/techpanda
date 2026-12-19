@@ -1,8 +1,9 @@
 ---
 // tmux のステータスバー風のヘッダー。ウィンドウの一覧がそのままナビになる
+import { site } from "../site.config";
 const links = [
   { href: "/", no: 0, label: "home", name: "ホーム" },
-  { href: "/posts/", no: 1, label: "posts", name: "記事" },
+  { href: "/memo/", no: 1, label: "memo", name: "備忘録" },
   { href: "/works/", no: 2, label: "works", name: "作品" },
   { href: "/about/", no: 3, label: "about", name: "経歴" },
 ];
@@ -12,8 +13,8 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
 <header class="tmux">
   <div class="tmux__inner">
-    <a href="/" class="tmux__session" aria-label="techpanda（ホーム）">
-      <span aria-hidden="true">[techpanda]</span>
+    <a href="/" class="tmux__session" aria-label={`${site.name}（ホーム）`}>
+      <span aria-hidden="true">[{site.name}]</span>
     </a>
     <nav aria-label="メイン" class="tmux__nav">
       <ul>

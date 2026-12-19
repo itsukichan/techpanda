@@ -2,14 +2,16 @@
 // 正射図法で、画面の1マスごとに「その点は地球のどこか」を逆算して描く。陸か海かは land.ts の粗い地図で引く
 import { ASPECT, COLS, ROWS, ease, newFrame, span, type Frame, type Scene } from "./common";
 import { LAND, isLand } from "../land";
+import { journey } from "../../site.config";
 
 const RR = ROWS * 0.46; // 地球の半径（行）
 const RC = RR / ASPECT; // 地球の半径（列）
 const SHADE = ".:-=+*#%@";
 const DEG = Math.PI / 180;
 
-const MIYAZAKI = { lon: 131.42, lat: 31.91, label: "miyazaki 1991" };
-const TOKYO = { lon: 139.69, lat: 35.69, label: "tokyo now" };
+// 足跡の始点と終点は src/site.config.ts の journey
+const MIYAZAKI = journey.from;
+const TOKYO = journey.to;
 const JAPAN = { lon: 135.6, lat: 33.6 }; // 寄るときの中心
 const ZOOM_MAX = 5;
 const SPIN_LAT = 16; // 回っているあいだの傾き

@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 const isVisible = (data: { draft: boolean }) => import.meta.env.DEV || !data.draft;
 
 export async function getPosts() {
-  const posts = await getCollection("posts", ({ data }) => isVisible(data));
+  const posts = await getCollection("memo", ({ data }) => isVisible(data));
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 

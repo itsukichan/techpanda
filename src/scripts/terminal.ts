@@ -55,6 +55,9 @@ async function typeRich(el: HTMLElement) {
   const speed = Number(el.dataset.speed ?? 28);
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const nodes: { node: Text; text: string }[] = [];
+  // 打っている途中で行が折り返して箱が高くなると、下の要素が動く。打ち終えたときの高さを先に取っておく
+  const box = el.parentElement;
+  if (box) box.style.minHeight = `${box.offsetHeight}px`;
   while (walker.nextNode()) {
     const node = walker.currentNode as Text;
     nodes.push({ node, text: node.data });
@@ -77,6 +80,7 @@ async function typeRich(el: HTMLElement) {
       await sleep(speed * (0.5 + Math.random()) + pause);
     }
   }
+  if (box) box.style.minHeight = "";
 }
 
 const ASCII_NOISE = "!<>-_/[]{}=+*^?#$%&@";
@@ -87,6 +91,8 @@ async function scramble(el: HTMLElement) {
   el.setAttribute("aria-label", final);
   const chars = [...final];
   const doneAt = chars.map(() => 6 + Math.floor(Math.random() * 18));
+  // 化けた文字は幅が違い、行の数が変わる。そのたびに下の要素が動かないよう、化けている間は高さを固定する
+  el.style.height = `${el.offsetHeight}px`;
   for (let frame = 0; frame <= 24; frame++) {
     if (skipping) break;
     el.textContent = chars
@@ -99,6 +105,7 @@ async function scramble(el: HTMLElement) {
     await sleep(32);
   }
   el.textContent = final;
+  el.style.height = "";
   el.removeAttribute("aria-label");
 }
 

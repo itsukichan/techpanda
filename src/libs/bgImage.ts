@@ -3,8 +3,14 @@
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 
-export const bgImageUrl = async (cover?: ImageMetadata, coverUrl?: string) => {
-  if (cover) return (await getImage({ src: cover, width: 240 })).src;
+// サムネイルは窓枠を合成した絵なので、キャプチャ（shots）があれば先頭のパソコンの画面を使う
+export const bgImageUrl = async (
+  cover?: ImageMetadata,
+  coverUrl?: string,
+  shots: { src: ImageMetadata; mobile: boolean }[] = [],
+) => {
+  const shot = shots.find((s) => !s.mobile)?.src;
+  if (shot ?? cover) return (await getImage({ src: (shot ?? cover)!, width: 240 })).src;
   // microCMS の画像は、URL の w で縮めた画像を返す
   if (coverUrl) return `${coverUrl}${coverUrl.includes("?") ? "&" : "?"}w=240`;
   return undefined;

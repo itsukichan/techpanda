@@ -14,8 +14,8 @@ interface Props {
 }
 const { work, headingLevel = 2, eager = false } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
-const { title, description, releaseDate, stack, cover, coverUrl, coverAlt } = work.data;
-const bgImage = await bgImageUrl(cover, coverUrl);
+const { title, description, releaseDate, stack, cover, coverUrl, coverAlt, shots } = work.data;
+const bgImage = await bgImageUrl(cover, coverUrl, shots);
 ---
 
 <Window title={`~/works/${work.id}`} as="article" class="work" data-bg-image={bgImage}>

@@ -7,6 +7,8 @@ import { render } from "astro:content";
 import { getWorks } from "@libs/content";
 import { formatDate, isoDate } from "@utils/date";
 import { bgImageUrl } from "@libs/bgImage";
+import { Image } from "astro:assets";
+import { stackLinks } from "@libs/stack";
 
 // URL は /works/<Markdown のファイル名>/（例: /works/techlog/）
 export async function getStaticPaths() {
@@ -16,22 +18,20 @@ export async function getStaticPaths() {
 
 const { work } = Astro.props;
 const { Content } = await render(work);
-const { title, description, releaseDate, url, stack, cover, coverUrl, coverAlt } = work.data;
-const manName = `${title.toUpperCase().replace(/\s+/g, "-")}(1)`;
-const bgImage = await bgImageUrl(cover, coverUrl);
+const { title, description, releaseDate, url, stack, cover, coverUrl, coverAlt, shots } = work.data;
+const bgImage = await bgImageUrl(cover, coverUrl, shots);
+// キャプチャは、パソコンの画面を大きく、スマートフォンの画面を横に並べて出す
+const desktopShots = shots.filter((s) => !s.mobile);
+const mobileShots = shots.filter((s) => s.mobile);
 ---
 
-<Layout title={`${title} | 作品 | techpanda`} description={description} width="narrow" bg="laptop">
+<Layout title={`${title} | 作品`} description={description} width="narrow" bg="laptop">
   <div class="cmd" aria-hidden="true" data-seq>
     <span class="ps1"><span class="ps1-path">~/works</span> <span class="ps1-mark">❯</span></span>
     <span data-step="type" data-speed="30">man {work.id}</span>
   </div>
 
   <Window title={`man ${work.id}`} as="article" class="man" bodyClass="man__body" data-bg-image={bgImage}>
-    <p class="man__headline" aria-hidden="true">
-      <span>{manName}</span><span class="man__center">techpanda の作品</span><span>{manName}</span>
-    </p>
-
     <section class="man__sec">
       <p class="man__label" aria-hidden="true">NAME</p>
       <div class="man__indent">
@@ -50,7 +50,7 @@ const bgImage = await bgImageUrl(cover, coverUrl);
     )}
 
     <section class="man__sec">
-      <h2>SCREENSHOT</h2>
+      <h2>PREVIEW</h2>
       <div class="man__indent">
         <div class="man__shot">
           <WorkCover cover={cover} coverUrl={coverUrl} alt={coverAlt} sizes="(min-width: 768px) 680px, calc(100vw - 26px)" eager />
@@ -65,18 +65,49 @@ const bgImage = await bgImageUrl(cover, coverUrl);
       </div>
     </section>
 
+    {shots.length > 0 && (
+      <section class="man__sec">
+        <h2>SCREENSHOTS</h2>
+        <div class="man__indent shots">
+          {desktopShots.map((s) => (
+            <figure class="shot">
+              <a href={s.src.src} class="shot__frame" aria-label={`${s.alt}（原寸で開く）`}>
+                <Image src={s.src} alt={s.alt} widths={[480, 720, 960, 1440]} sizes="(min-width: 768px) 320px, calc(100vw - 60px)" />
+              </a>
+              {s.caption && <figcaption>{s.caption}</figcaption>}
+            </figure>
+          ))}
+          {mobileShots.length > 0 && (
+            <div class="shots__mobile">
+              {mobileShots.map((s) => (
+                <figure class="shot shot--mobile">
+                  <a href={s.src.src} class="shot__frame" aria-label={`${s.alt}（原寸で開く）`}>
+                    <Image src={s.src} alt={s.alt} widths={[240, 480]} sizes="240px" />
+                  </a>
+                  {s.caption && <figcaption>{s.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
     {stack.length > 0 && (
       <section class="man__sec">
         <h2>STACK</h2>
         <ul class="man__indent man__stack">
-          {stack.map((s) => <li>{s}</li>)}
+          {stack.map((s) => (
+            <li>{stackLinks[s] ? <a href={stackLinks[s]} rel="noopener noreferrer">{s}</a> : <span>{s}</span>}</li>
+          ))}
         </ul>
       </section>
     )}
 
-    <p class="man__footer" aria-hidden="true">
-      <span>techpanda</span><span><time datetime={isoDate(releaseDate)}>{formatDate(releaseDate)}</time></span><span>{manName}</span>
-    </p>
+    <section class="man__sec">
+      <h2>RELEASED</h2>
+      <p class="man__indent man__date"><time datetime={isoDate(releaseDate)}>{formatDate(releaseDate)}</time></p>
+    </section>
   </Window>
 
   <p class="back">
@@ -103,32 +134,11 @@ const bgImage = await bgImageUrl(cover, coverUrl);
       padding: 22px 32px 28px;
     }
   }
-  .man__headline,
-  .man__footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--dim);
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .man__center {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  @media (max-width: 479px) {
-    .man__headline span:last-child,
-    .man__footer span:last-child {
-      display: none;
-    }
-  }
-  .man__footer {
-    margin-top: 32px;
-  }
   .man__sec {
     margin-top: 26px;
+  }
+  .man__sec:first-child {
+    margin-top: 0;
   }
   .man__sec h2,
   .man__label {
@@ -165,10 +175,61 @@ const bgImage = await bgImageUrl(cover, coverUrl);
     align-items: center;
     min-height: 44px;
   }
+  .man__date {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--cyan);
+  }
   .man__shot {
     border: 1px solid var(--glass-line);
     border-radius: 8px;
     overflow: hidden;
+  }
+  .shots {
+    display: grid;
+    gap: 22px;
+  }
+  /* 広い画面では2列に並べる。スマートフォンの画面は、空いたマスに入る */
+  @media (min-width: 768px) {
+    .shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 18px;
+    }
+  }
+  .shot figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .shot__frame {
+    display: block;
+    border: 1px solid var(--glass-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(4, 5, 14, 0.5);
+  }
+  .shot__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot__frame:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+  .shots__mobile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .shot--mobile {
+    width: min(240px, 100%);
+  }
+  /* スマホの画像は枠ごと描いてあるので、ここでは枠も背景も付けない */
+  .shot--mobile .shot__frame {
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
   .man__stack {
     display: flex;
@@ -177,11 +238,26 @@ const bgImage = await bgImageUrl(cover, coverUrl);
     font-family: var(--font-mono);
     font-size: 13px;
   }
-  .man__stack li {
-    padding: 2px 10px;
+  .man__stack li > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 12px;
     border: 1px solid var(--glass-line);
     border-radius: 9999px;
     color: var(--amber);
+  }
+  .man__stack a {
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .man__stack a:hover {
+    border-color: var(--amber);
+    background: rgba(255, 198, 107, 0.08);
+  }
+  .man__stack a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
   }
   .back {
     margin-top: 40px;

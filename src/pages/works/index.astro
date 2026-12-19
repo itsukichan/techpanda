@@ -3,11 +3,12 @@ import Layout from "@layouts/Layout.astro";
 import PageHeading from "@components/PageHeading.astro";
 import WorkCard from "@components/WorkCard.astro";
 import { getWorks } from "@libs/content";
+import { profile } from "../../site.config";
 
 const works = await getWorks();
 ---
 
-<Layout title="作品 | techpanda" description="Koki Miyakubo の作品の一覧。" bg="laptop">
+<Layout title="作品" description={`${profile.name} の作品の一覧。`} bg="laptop">
   <PageHeading command="ls works" title="作品" />
   {
     works.length === 0 ? (

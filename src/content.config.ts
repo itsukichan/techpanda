@@ -1,10 +1,10 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-// 記事（最近のテック記事）。src/content/posts/*.md
-// ファイル名がそのまま URL になる（例: 2026-12-20-hello.md → /posts/2026-12-20-hello/）
-const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/posts" }),
+// 記事（備忘録）。src/content/memo/*.md
+// ファイル名がそのまま URL になる（例: 2026-12-20-hello.md → /memo/2026-12-20-hello/）
+const memo = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/memo" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -31,8 +31,20 @@ const works = defineCollection({
       // 手元に無いときは、画像の URL を直接指す（旧サイトの microCMS の画像など）
       coverUrl: z.string().url().optional(),
       coverAlt: z.string().optional(),
+      // 画面のキャプチャ。詳細ページの SCREENSHOTS に並ぶ（mobile: true はスマートフォンの縦長の画面）
+      // 先頭のパソコンの画面は、背景のパソコンにも映る
+      shots: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+            mobile: z.boolean().default(false),
+          }),
+        )
+        .default([]),
       draft: z.boolean().default(false),
     }),
 });
 
-export const collections = { posts, works };
+export const collections = { memo, works };
