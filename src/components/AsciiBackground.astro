@@ -1,0 +1,75 @@
+---
+// 背景の ASCII の場面（飾り）。DESIGN.md 3章「背景」
+// セクションに合わせて、キーボード（打つ）・パソコン（作品）・地球（経歴）を切り替える。描き方は src/scripts/bg/
+// - 場面の選び方: 画面の真ん中にある [data-bg] の要素。なければ <body data-bg>（Layout の bg）
+// - canvas に1行ずつ描く（文字を DOM に置かないので、毎コマのレイアウトの計算が要らない）。大きさと色は下の CSS から読む
+// - 読み上げには出さない（aria-hidden）
+// - prefers-reduced-motion: reduce では、場面ごとに決めた1コマだけを描く。タブが裏にあるときも止める
+---
+
+<div class="bg-wrap" aria-hidden="true">
+  <canvas id="ascii-bg" class="bg"></canvas>
+</div>
+
+<style>
+  .bg-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    /* 奥にうっすら色の光を置き、すりガラスに映り込ませる */
+    background:
+      radial-gradient(40vmax 30vmax at 78% 42%, rgba(121, 224, 238, 0.07), transparent 70%),
+      radial-gradient(36vmax 28vmax at 18% 88%, rgba(255, 154, 193, 0.05), transparent 70%);
+  }
+  .bg {
+    position: absolute;
+    top: 54%;
+    right: 1vw;
+    transform: translateY(-50%);
+    /* 1マスの大きさ。canvas の大きさと文字の大きさはここから決まる */
+    font-family: var(--font-mono);
+    font-size: clamp(6px, min(0.74vw, 1.25vh), 13px);
+    font-weight: 700;
+    /* 大きさは先に CSS で決める（JS が測るまで待つと、読み込みのときに位置がずれる）。
+       等幅の1文字はおよそ 0.6em なので、100 列 × 60 行で 60em × 60em。中の文字は engine がこの幅に合わせて描く */
+    width: 60em;
+    height: 60em;
+    /* 文字の色（engine.ts が読む）。地の文字はグラデーション、線・印・文字は別の色 */
+    --g-from: var(--cyan);
+    --g-mid: var(--violet);
+    --g-to: var(--pink);
+    --g-arc: var(--amber);
+    --g-pin: var(--pink);
+    --g-label: var(--text);
+    opacity: 0.75;
+    /* 枠で切れる絵を、ふちでぼかす */
+    -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
+  }
+  @media (max-width: 767px) {
+    /* スマホでは画面の下に置き、上の見出しと重ならないようにする */
+    .bg {
+      top: auto;
+      bottom: -8vh;
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(5px, 1.55vw, 10px);
+      opacity: 0.6;
+    }
+  }
+  /* 読み物のページでは、本文の邪魔をしないよう薄くする */
+  :global(body[data-reading]) .bg {
+    opacity: 0.35;
+  }
+</style>
+
+<script>
+  import { startBackground } from "../scripts/bg/engine";
+
+  const canvas = document.getElementById("ascii-bg");
+  if (canvas instanceof HTMLCanvasElement) startBackground(canvas);
+</script>

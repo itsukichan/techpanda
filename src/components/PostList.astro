@@ -1,0 +1,181 @@
+---
+// 記事の一覧。fzf（あいまい検索で選ぶ道具）の画面に見立てる。選んでいる行に「❯」が付く
+import type { CollectionEntry } from "astro:content";
+import Window from "@components/Window.astro";
+import { isoDate } from "@utils/date";
+import { readingMinutes } from "@libs/content";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+  total?: number;
+  headingLevel?: 2 | 3;
+  step?: boolean;
+}
+const { posts, total = posts.length, headingLevel = 2, step = false } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+---
+
+<Window title="fzf — ~/posts" class="fzf" bodyClass="fzf__body">
+  <p class="fzf__prompt" aria-hidden="true">
+    <span class="fzf__gt">&gt;</span><span class="fzf__count">{posts.length}/{total}</span>
+  </p>
+  {
+    posts.length === 0 ? (
+      <p class="fzf__empty">
+        まだ記事がありません。最初の1本を準備しています。
+      </p>
+    ) : (
+      <ul class="fzf__list" data-step={step ? "show" : undefined} data-lines={step ? "" : undefined}>
+        {posts.map((post) => (
+          <li>
+            <a href={`/posts/${post.id}/`} class="row">
+              <span class="row__ptr" aria-hidden="true">❯</span>
+              <span class="row__main">
+                <Heading class="row__title">
+                  {post.data.draft && <span class="row__draft">下書き</span>}
+                  {post.data.title}
+                </Heading>
+                <span class="row__desc">{post.data.description}</span>
+              </span>
+              <span class="row__meta">
+                <time datetime={isoDate(post.data.pubDate)}>{isoDate(post.data.pubDate)}</time>
+                <span class="nowrap">約{readingMinutes(post.body)}分</span>
+                {post.data.tags.map((tag) => (
+                  <span class="row__tag">#{tag}</span>
+                ))}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Window>
+
+<style>
+  .fzf :global(.fzf__body) {
+    padding: 6px 0 10px;
+    font-family: var(--font-mono);
+  }
+  .fzf__prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 10px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .fzf__gt {
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .fzf__count {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fzf__count::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--glass-line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 12px 16px 12px 10px;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    transition: background-color 0.15s;
+  }
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: 2ch minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 4px 20px;
+    }
+  }
+  .row__ptr {
+    color: var(--pink);
+    font-weight: 700;
+    visibility: hidden;
+  }
+  /* 選んでいる行。何も選んでいないときは先頭の行 */
+  .row:hover,
+  .row:focus-visible,
+  .fzf__list:not(:hover):not(:focus-within) li:first-child .row {
+    background: rgba(183, 166, 255, 0.1);
+    border-left-color: var(--violet);
+  }
+  .row:hover .row__ptr,
+  .row:focus-visible .row__ptr,
+  .fzf__list:not(:hover):not(:focus-within) li:first-child .row__ptr {
+    visibility: visible;
+  }
+  .row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .row__main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .row__title {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .row:hover .row__title {
+    color: var(--cyan);
+  }
+  .row__draft {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 0 6px;
+    border: 1px solid var(--amber);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--amber);
+    vertical-align: 2px;
+    white-space: nowrap;
+  }
+  .row__desc {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--dim);
+  }
+  .row__meta {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  @media (min-width: 768px) {
+    .row__meta {
+      grid-column: 3;
+      justify-content: flex-end;
+    }
+  }
+  .row__meta time {
+    color: var(--amber);
+  }
+  .row__tag {
+    color: var(--violet);
+    white-space: nowrap;
+  }
+  .fzf__empty {
+    padding: 16px 16px 12px 28px;
+    font-family: var(--font-sans);
+    color: var(--dim);
+  }
+</style>

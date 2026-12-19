@@ -2,57 +2,196 @@
 @tailwind components;
 @tailwind utilities;
 
+/* デザイントークン。値の正は DESIGN.md 3章。変えたら DESIGN.md も直す */
 @layer base {
   :root {
-    --color-primary: 124, 58, 237;
-    --color-secondary: 22, 163, 74;
+    color-scheme: dark;
+    --ink: #0a0c18;
+    --glass: rgba(14, 16, 32, 0.68);
+    --glass-strong: rgba(12, 14, 28, 0.82);
+    --glass-line: rgba(255, 255, 255, 0.09);
+    --glass-hi: rgba(255, 255, 255, 0.16);
+    --text: #e8e6f3;
+    --dim: #9a97b8;
+    --cyan: #79e0ee;
+    --pink: #ff9ac1;
+    --amber: #ffcf70;
+    --violet: #b7a6ff;
+    --green: #8ee6a8;
+    --font-mono: "JetBrains Mono", "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    --blur: blur(18px) saturate(160%);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--ink);
   }
 
   body {
-    @apply antialiased text-gray-800 dark:text-gray-100 bg-background-light dark:bg-background-dark transition-colors duration-200;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    word-break: auto-phrase;
+    line-break: strict;
+  }
+
+  /* 夜の部屋のモニター：ごく薄い走査線と、四隅を落とす影 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    @apply bg-primary-200 dark:bg-primary-800;
+    background: var(--cyan);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer components {
-  .prose {
-    @apply max-w-none;
+  /* すりガラスのウィンドウ。後ろの ASCII はぼかして光としてだけ見せ、文字の読みやすさを保つ */
+  .glass {
+    position: relative;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border: 1px solid var(--glass-line);
+    border-radius: 12px;
+    box-shadow:
+      inset 0 1px 0 var(--glass-hi),
+      0 24px 60px -20px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(0, 0, 0, 0.25);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--glass-strong);
+    }
   }
 
-  .prose a {
-    @apply text-primary-600 dark:text-primary-400 no-underline hover:underline;
+  .mono {
+    font-family: var(--font-mono);
   }
 
-  .prose img {
-    @apply rounded-lg shadow-lg;
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  /* プロンプト（starship 風） */
+  .ps1 {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .ps1 .ps1-path {
+    color: var(--cyan);
+  }
+  .ps1 .ps1-branch {
+    color: var(--violet);
+  }
+  .ps1 .ps1-mark {
+    color: var(--pink);
+  }
+
+  .link {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* ブロックカーソル */
+  .caret {
+    display: inline-block;
+    width: 0.62em;
+    height: 1.15em;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: var(--text);
+    animation: caret-blink 1.05s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* シンタックスハイライトの色 */
+  .tk-kw { color: var(--pink); }
+  .tk-str { color: var(--amber); }
+  .tk-fn { color: var(--cyan); }
+  .tk-num { color: var(--violet); }
+  .tk-key { color: var(--text); }
+  .tk-com { color: var(--dim); font-style: italic; }
+  .tk-pun { color: var(--dim); }
+}
+
+/* ---------- 動き（html.motion のときだけ。JS が無い・動きを減らす設定では付かない） ---------- */
+
+/* まだ打たれていないコマンドと、まだ出ていない出力は隠しておく */
+html.motion [data-seq]:not(.is-done) [data-step="type"]:not(.is-typing) {
+  visibility: hidden;
+}
+html.motion [data-step="show"]:not(.is-on),
+html.motion [data-step="scramble"]:not(.is-on) {
+  opacity: 0;
+}
+html.motion [data-step="show"].is-on {
+  animation: print-in 0.3s var(--ease-out);
+}
+@keyframes print-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+/* 画面に入ったセクション：コマンドが打たれてから、出力が1行ずつ出る */
+html.motion [data-print] > * {
+  opacity: 0;
+  transform: translateY(4px);
+}
+html.motion [data-print].is-printed > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--line-ms, 55ms));
 }
 
-/* Better dark mode */
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
   }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
 }

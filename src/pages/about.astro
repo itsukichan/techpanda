@@ -1,0 +1,161 @@
+---
+// 経歴。git log --graph の体裁で、新しい順に見せる（コミットの番号は飾り）
+import Layout from "@layouts/Layout.astro";
+import PageHeading from "@components/PageHeading.astro";
+import Window from "@components/Window.astro";
+import { Image } from "astro:assets";
+import { career } from "../data/career";
+import avatar from "@images/img-avatar.png";
+
+const toJa = (ym: string) => `${ym.slice(0, 4)}年${Number(ym.slice(5))}月`;
+
+// 文字列から7桁の16進数を作る（見た目だけのコミット番号）
+const fakeHash = (s: string) => {
+  let h = 2166136261;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0)!, 16777619);
+  return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7);
+};
+
+const log = [...career].reverse();
+---
+
+<Layout title="経歴 | techpanda" description="Koki Miyakubo の経歴。" width="narrow" bg="globe">
+  <PageHeading command="git log --graph" title="経歴" />
+
+  <div data-seq>
+    <div class="who glass" data-step="show">
+      <Image src={avatar} alt="Koki Miyakubo のアバター" width={128} height={128} class="who__avatar" />
+      <div class="who__text">
+        <p class="who__line" aria-hidden="true"><span class="tk-com">$ git config user.name</span></p>
+        <p class="who__name">Koki Miyakubo</p>
+        <p class="who__role">Frontend Engineer <span class="who__at">@ Tokyo</span></p>
+      </div>
+    </div>
+
+    <Window title="git log --graph" class="log-win" bodyClass="log-win__body" data-step="show">
+      <ol class="log" data-step="show" data-lines data-line-ms="180">
+        {
+          log.map((item, i) => (
+            <li class="log__item">
+              <span class="log__graph" aria-hidden="true">*</span>
+              <div class="log__main">
+                <p class="log__head">
+                  <span class="log__hash" aria-hidden="true">{fakeHash(item.date + item.title)}</span>
+                  {i === 0 && <span class="log__ref" aria-hidden="true">(HEAD -&gt; main)</span>}
+                  <time class="log__date" datetime={item.date}>{toJa(item.date)}</time>
+                  {i === 0 && <span class="sr-only">（現在）</span>}
+                </p>
+                <p class="log__title">{item.title}</p>
+                {item.role && <p class="log__role">{item.role}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Window>
+  </div>
+</Layout>
+
+<style>
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .who__avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-line);
+  }
+  .who__line {
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .who__name {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .who__role {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--pink);
+  }
+  .who__at {
+    color: var(--dim);
+  }
+
+  .log-win :global(.log-win__body) {
+    padding: 14px 16px 18px;
+    background: var(--glass-strong);
+  }
+  @media (min-width: 640px) {
+    .log-win :global(.log-win__body) {
+      padding: 20px 28px 24px;
+    }
+  }
+  .log__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 0 10px;
+    padding-bottom: 22px;
+  }
+  .log__item:last-child {
+    padding-bottom: 0;
+  }
+  /* ブランチの線 */
+  .log__item::before {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 1.5em;
+    bottom: 0.2em;
+    width: 2px;
+    background: linear-gradient(var(--violet), rgba(183, 166, 255, 0.25));
+  }
+  .log__item:last-child::before {
+    display: none;
+  }
+  .log__graph {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: var(--violet);
+    line-height: 1.6;
+  }
+  .log__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .log__hash {
+    color: var(--amber);
+  }
+  .log__ref {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .log__date {
+    color: var(--cyan);
+    white-space: nowrap;
+  }
+  .log__title {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .log__role {
+    font-size: 14px;
+    color: var(--dim);
+  }
+</style>

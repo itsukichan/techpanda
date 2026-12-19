@@ -1,105 +1,137 @@
 ---
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import AsciiBackground from "@components/AsciiBackground.astro";
+
+import "../styles/global.css";
+
 export interface Props {
   title: string;
   description?: string;
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
-  ogUrl?: string;
+  ogType?: "website" | "article";
+  // 検索エンジンに載せるかは未確認（_doc/open-questions.md）。決まるまで旧サイトと同じく載せない
   noindex?: boolean;
+  // 本文の幅。読み物は narrow
+  width?: "narrow" | "wide";
+  // 背景の場面。ページの中の [data-bg] にかかっていないときに出す
+  bg?: "typing" | "laptop" | "globe";
 }
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
 
-import "../styles/global.css";
-
-const { 
-  title, 
-  description = "Koki Miyakubo - フロントエンドエンジニアのポートフォリオサイト",
+const {
+  title,
+  description = "フロントエンドエンジニア Koki Miyakubo のポートフォリオ。テック記事・作品・経歴。",
   ogTitle,
   ogDescription,
-  ogImage = "/og-image.jpg",
-  ogUrl,
-  noindex = true
+  ogImage,
+  ogType = "website",
+  noindex = true,
+  width = "wide",
+  bg = "typing",
 } = Astro.props;
 
-const siteUrl = Astro.site || "https://techpanda.netlify.app";
-const canonicalUrl = ogUrl || new URL(Astro.url.pathname, siteUrl).toString();
-const metaTitle = ogTitle || title;
-const metaDescription = ogDescription || description;
+const siteUrl = Astro.site ?? new URL("https://techpanda.netlify.app");
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const metaTitle = ogTitle ?? title;
+const metaDescription = ogDescription ?? description;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content={metaDescription} />
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c18" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
-    
-    <!-- Open Graph -->
+
     <meta property="og:title" content={metaTitle} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL(ogImage, siteUrl).toString()} />
-    <meta property="og:site_name" content="Koki Miyakubo Portfolio" />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).toString()} />}
+    <meta property="og:site_name" content="techpanda" />
     <meta property="og:locale" content="ja_JP" />
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={metaTitle} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content={new URL(ogImage, siteUrl).toString()} />
-    
-    <title>{title}</title>
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="/favicon.ico" as="image">
-    <link rel="dns-prefetch" href="https://images.microcms-assets.io">
-    
-    {noindex && (
-      <>
-        <meta name="robots" content="noindex, nofollow, noarchive" />
-        <meta name="googlebot" content="noindex, nofollow, noarchive" />
-        <meta name="bingbot" content="noindex, nofollow, noarchive" />
-      </>
-    )}
-    <link rel="preconnect" href="https://rsms.me">
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://rsms.me/inter/inter.css"></noscript>
-    <meta name="view-transition" content="same-origin" />
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+
+    {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+
     <script is:inline>
-      // ダークモードの初期化スクリプト
-      const theme = (() => {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-          return localStorage.getItem('theme');
-        }
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
-        return 'light';
+      // 文字の動きは、動きを減らす設定でないときだけ。スクリプトが3秒動かなければ外して、中身を全部出す
+      (function () {
+        var html = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        html.classList.add("motion");
+        setTimeout(function () {
+          if (!html.dataset.term) html.classList.remove("motion");
+        }, 3000);
       })();
-      if (theme === 'dark') document.documentElement.classList.add('dark');
-    </script>
-    <script>
-      // ページ遷移時にスクロール位置をリセット
-      document.addEventListener('astro:page-load', () => {
-        window.scrollTo(0, 0);
-      });
     </script>
   </head>
-  <body
-    class="relative min-h-screen bg-background-light dark:bg-background-dark w-full overflow-x-hidden"
-  >
-    <div class="relative flex flex-col min-h-screen animate-fade-in">
+  <body data-reading={width === "narrow" ? "" : undefined} data-bg={bg}>
+    <a href="#main" class="skip-link">本文へ移動</a>
+    <AsciiBackground />
+    <div class="page">
       <Header />
-      <main class="flex-1 mx-auto w-full max-w-2xl px-6 sm:px-8">
+      <main id="main" class:list={["main", width === "narrow" && "main--narrow"]}>
         <slot />
       </main>
       <Footer />
     </div>
+    <slot name="after" />
+    <script>
+      import "../scripts/terminal";
+    </script>
   </body>
 </html>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 24px 12px 0;
+  }
+  @media (min-width: 640px) {
+    .main {
+      padding: 56px 28px 0;
+    }
+  }
+  .main--narrow {
+    max-width: 50rem;
+  }
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -100px;
+    z-index: 50;
+    padding: 12px 16px;
+    background: var(--cyan);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 8px;
+  }
+</style>
+
+<style is:global>
+  /* ページ間の移動をふわっとつなぐ（対応ブラウザのみ。動きを減らす設定では使わない） */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+</style>

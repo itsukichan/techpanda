@@ -1,0 +1,44 @@
+---
+// 各ページの見出し。プロンプトにコマンドが打たれ（飾り）、見出しが文字化けから収束して出る
+interface Props {
+  cwd?: string;
+  command: string;
+  title: string;
+  lead?: string;
+}
+const { cwd = "~", command, title, lead } = Astro.props;
+---
+
+<div class="page-heading" data-seq>
+  <p class="page-heading__cmd" aria-hidden="true">
+    <span class="ps1"><span class="ps1-path">{cwd}</span> <span class="ps1-mark">❯</span></span>
+    <span data-step="type" data-speed="34">{command}</span>
+  </p>
+  <h1 class="page-heading__title" data-step="scramble">{title}</h1>
+  {lead && <p class="page-heading__lead" data-step="show">{lead}</p>}
+</div>
+
+<style>
+  .page-heading {
+    margin-bottom: 36px;
+  }
+  .page-heading__cmd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+  }
+  .page-heading__title {
+    margin-top: 10px;
+    font-size: clamp(30px, 7vw, 48px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .page-heading__lead {
+    margin-top: 10px;
+    color: var(--dim);
+  }
+</style>

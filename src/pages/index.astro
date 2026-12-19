@@ -1,22 +1,128 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Profile from "@components/Profile.astro";
-import MainVisual from "@components/MainVisual.astro";
-import Feed from "@components/Feed.astro";
-import Heading from "@components/Heading.astro";
-import Section from "@components/Section.astro";
+import TerminalHero from "@components/TerminalHero.astro";
+import PostList from "@components/PostList.astro";
+import WorkCard from "@components/WorkCard.astro";
+import { getPosts, getWorks } from "@libs/content";
+import { career } from "../data/career";
+
+const allPosts = await getPosts();
+const posts = allPosts.slice(0, 3);
+const works = (await getWorks()).slice(0, 2);
+const latest = career[career.length - 1];
 ---
 
-<Layout 
-  title="Koki Miyakubo - Homepage" 
-  description="フロントエンドエンジニア Koki Miyakubo のポートフォリオサイト。Web開発の実績やスキルをご紹介します。"
-  ogTitle="Koki Miyakubo - フロントエンドエンジニア"
-  noindex={true}
->
-  <MainVisual />
-  <Profile />
-  <Section>
-    <Heading title="Bio" />
-    <Feed />
-  </Section>
+<Layout title="techpanda | Koki Miyakubo">
+  <TerminalHero />
+
+  <section class="block" aria-labelledby="recent-posts" data-seq data-bg="typing">
+    <p class="block__cmd" aria-hidden="true">
+      <span class="ps1"><span class="ps1-path">~</span> <span class="ps1-mark">❯</span></span>
+      <span data-step="type" data-speed="26">ls -t posts | head -3</span>
+    </p>
+    <div class="block__head" data-step="show" data-ms="60">
+      <h2 id="recent-posts" class="block__title">最近のテック記事</h2>
+      <a href="/posts/" class="block__more link">記事をすべて見る</a>
+    </div>
+    <div data-step="show">
+      <PostList posts={posts} total={allPosts.length} headingLevel={3} />
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="recent-works" data-seq data-bg="laptop">
+    <p class="block__cmd" aria-hidden="true">
+      <span class="ps1"><span class="ps1-path">~</span> <span class="ps1-mark">❯</span></span>
+      <span data-step="type" data-speed="26">ls works</span>
+    </p>
+    <div class="block__head" data-step="show" data-ms="60">
+      <h2 id="recent-works" class="block__title">作品</h2>
+      <a href="/works/" class="block__more link">作品をすべて見る</a>
+    </div>
+    <ul class="works" data-step="show" data-lines>
+      {works.map((work) => (
+        <li><WorkCard work={work} headingLevel={3} /></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="about" data-seq data-bg="globe">
+    <p class="block__cmd" aria-hidden="true">
+      <span class="ps1"><span class="ps1-path">~</span> <span class="ps1-mark">❯</span></span>
+      <span data-step="type" data-speed="26">git log -1 --oneline</span>
+    </p>
+    <div class="block__head" data-step="show" data-ms="60">
+      <h2 id="about" class="block__title">経歴</h2>
+      <a href="/about/" class="block__more link">経歴をすべて見る</a>
+    </div>
+    <a href="/about/" class="glass headlog" data-step="show">
+      <span class="headlog__hash" aria-hidden="true">HEAD</span>
+      <span class="headlog__msg">{latest.date.slice(0, 4)}年{Number(latest.date.slice(5))}月から、{latest.title}で{latest.role}として働いています</span>
+    </a>
+  </section>
 </Layout>
+
+<style>
+  .block {
+    margin-top: 96px;
+  }
+  .block__cmd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .block__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 16px;
+    margin: 6px 0 18px;
+  }
+  .block__title {
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .block__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .works {
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .works {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+  }
+  .headlog {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 18px 20px;
+    text-decoration: none;
+  }
+  .headlog:hover {
+    border-color: rgba(121, 224, 238, 0.35);
+  }
+  .headlog__hash {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--green);
+    padding: 0 8px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .headlog__msg {
+    font-size: 16px;
+  }
+</style>

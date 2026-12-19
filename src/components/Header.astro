@@ -1,75 +1,112 @@
 ---
-import type { Section } from '../types';
-import ThemeToggleButton from "@components/ThemeToggleButton.astro";
-import SiteLogo from "@components/SiteLogo.astro";
-import HamburgerButton from "@components/HamburgerButton.astro";
-import NavigationLinks from "@components/NavigationLinks.astro";
-import MobileMenu from "@components/MobileMenu.astro";
-
-const sectionsData: Section[] = [
-  {
-    title: "Works",
-    link: "/works",
-  },
-  {
-    title: "TechLog",
-    link: "https://techlogwalk.vercel.app",
-    blank: true,
-  },
-  {
-    title: "Source",
-    link: "https://github.com/itsukichan/techpanda",
-    blank: true,
-    icon: "github",
-  },
+// tmux のステータスバー風のヘッダー。ウィンドウの一覧がそのままナビになる
+const links = [
+  { href: "/", no: 0, label: "home", name: "ホーム" },
+  { href: "/posts/", no: 1, label: "posts", name: "記事" },
+  { href: "/works/", no: 2, label: "works", name: "作品" },
+  { href: "/about/", no: 3, label: "about", name: "経歴" },
 ];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-30 w-full bg-opacity-25 backdrop-blur-lg rounded-lg shadow-lg">
-  <nav class="mx-auto flex max-w-2xl items-center justify-between p-6 sm:px-8" aria-label="Global">
-    <div class="-m-1.5 p-1.5">
-      <SiteLogo />
-    </div>
-    <ThemeToggleButton />
-    <HamburgerButton />
-    <NavigationLinks sections={sectionsData} />
-  </nav>
+<header class="tmux">
+  <div class="tmux__inner">
+    <a href="/" class="tmux__session" aria-label="techpanda（ホーム）">
+      <span aria-hidden="true">[techpanda]</span>
+    </a>
+    <nav aria-label="メイン" class="tmux__nav">
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} class="tmux__win" aria-current={isCurrent(l.href) ? "page" : undefined}>
+              <span class="tmux__no" aria-hidden="true">{l.no}:</span>{l.label}
+              <span class="tmux__flag" aria-hidden="true">{isCurrent(l.href) ? "*" : ""}</span>
+              <span class="sr-only">（{l.name}）</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <span class="tmux__clock" data-clock aria-hidden="true"></span>
+  </div>
 </header>
 
-<MobileMenu sections={sectionsData} />
-
-<script>
-  function setupMobileMenu() {
-    const openMenuButton = document.getElementById("open-menu");
-    const closeMenuButton = document.getElementById("close-menu");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const html = document.documentElement;
-
-    if (!openMenuButton || !closeMenuButton || !mobileMenu) return;
-
-    function toggleMenu(isOpen: boolean) {
-      if (!mobileMenu) return;
-
-      mobileMenu.classList.toggle("translate-x-full", !isOpen);
-      mobileMenu.classList.toggle("translate-x-0", isOpen);
-
-      if (isOpen) {
-        html.style.overflow = 'hidden';
-      } else {
-        html.style.overflow = '';
-      }
-    }
-
-    openMenuButton.addEventListener("click", () => toggleMenu(true));
-    closeMenuButton.addEventListener("click", () => toggleMenu(false));
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") toggleMenu(false);
-    });
-
-    toggleMenu(false);
+<style>
+  .tmux {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(10, 12, 24, 0.72);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border-bottom: 1px solid var(--glass-line);
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
-
-  setupMobileMenu();
-  document.addEventListener("astro:after-swap", setupMobileMenu);
-</script>
+  .tmux__inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 8px;
+  }
+  @media (min-width: 640px) {
+    .tmux__inner {
+      gap: 12px;
+      padding-inline: 20px;
+    }
+  }
+  .tmux__session {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    margin-right: 4px;
+    background: var(--cyan);
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .tmux__nav ul {
+    display: flex;
+  }
+  .tmux__win {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 7px;
+    color: var(--dim);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .tmux__win:hover {
+    color: var(--text);
+  }
+  .tmux__win[aria-current="page"] {
+    color: var(--ink);
+    background: var(--violet);
+    font-weight: 700;
+  }
+  .tmux__flag {
+    display: inline-block;
+    width: 1ch;
+  }
+  .tmux__clock {
+    margin-left: auto;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  /* 狭い画面では番号と時計を省く */
+  @media (max-width: 479px) {
+    .tmux__no,
+    .tmux__clock {
+      display: none;
+    }
+    .tmux__session {
+      padding: 0 8px;
+    }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+// 作品のカード。1つの作品を1枚のターミナルウィンドウに見立てる
+import type { CollectionEntry } from "astro:content";
+import Window from "@components/Window.astro";
+import WorkCover from "@components/WorkCover.astro";
+import { isoDate } from "@utils/date";
+import { bgImageUrl } from "@libs/bgImage";
+
+interface Props {
+  work: CollectionEntry<"works">;
+  headingLevel?: 2 | 3;
+  /** 画面の最初に見えるカードだけ true（画像をすぐ読む） */
+  eager?: boolean;
+}
+const { work, headingLevel = 2, eager = false } = Astro.props;
+const Heading = `h${headingLevel}` as "h2" | "h3";
+const { title, description, releaseDate, stack, cover, coverUrl, coverAlt } = work.data;
+const bgImage = await bgImageUrl(cover, coverUrl);
+---
+
+<Window title={`~/works/${work.id}`} as="article" class="work" data-bg-image={bgImage}>
+  <a href={`/works/${work.id}/`} class="work__link">
+    <WorkCover cover={cover} coverUrl={coverUrl} alt={coverAlt} sizes="(min-width: 768px) 560px, calc(100vw - 26px)" eager={eager} />
+    <div class="work__body">
+      <Heading class="work__title">{title}</Heading>
+      <p class="work__desc">{description}</p>
+      <dl class="work__meta">
+        {stack.length > 0 && (
+          <div>
+            <dt>stack</dt>
+            <dd>
+              <span class="tk-pun">[</span>{stack.map((s, i) => <Fragment><span class="tk-str">"{s}"</span>{i < stack.length - 1 && <span class="tk-pun">, </span>}</Fragment>)}<span class="tk-pun">]</span>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>released</dt>
+          <dd><time class="tk-num" datetime={isoDate(releaseDate)}>{isoDate(releaseDate)}</time></dd>
+        </div>
+      </dl>
+      <span class="work__open" aria-hidden="true">open ↵</span>
+    </div>
+  </a>
+</Window>
+
+<style>
+  .work {
+    height: 100%;
+    transition:
+      transform 0.25s var(--ease-out),
+      border-color 0.25s;
+  }
+  .work:hover,
+  .work:focus-within {
+    border-color: rgba(121, 224, 238, 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .work:hover {
+      transform: translateY(-3px);
+    }
+  }
+  .work__link {
+    display: block;
+    text-decoration: none;
+  }
+  .work__link:focus-visible {
+    outline-offset: -3px;
+  }
+  .work__body {
+    position: relative;
+    padding: 18px 18px 20px;
+    border-top: 1px solid var(--glass-line);
+  }
+  .work__title {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .work__desc {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .work__meta {
+    display: grid;
+    gap: 4px;
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+  .work__meta div {
+    display: grid;
+    grid-template-columns: 9ch 1fr;
+  }
+  .work__meta dt {
+    color: var(--dim);
+  }
+  .work__open {
+    position: absolute;
+    right: 18px;
+    top: 22px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .work__link:hover .work__open,
+  .work__link:focus-visible .work__open {
+    opacity: 1;
+  }
+</style>

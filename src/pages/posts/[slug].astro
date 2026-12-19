@@ -1,0 +1,411 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { render } from "astro:content";
+import { getPosts, readingMinutes } from "@libs/content";
+import { formatDate, isoDate } from "@utils/date";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, updatedDate, tags, draft } = post.data;
+const minutes = readingMinutes(post.body);
+const toc = headings.filter((h) => h.depth === 2);
+---
+
+<Layout title={`${title} | techpanda`} description={description} ogType="article" width="narrow">
+  <article class="post">
+    <header class="post__head" data-seq>
+      <p class="post__cmd" aria-hidden="true">
+        <span class="ps1"><span class="ps1-path">~/posts</span> <span class="ps1-mark">❯</span></span>
+        <span data-step="type" data-speed="22">cat {post.id}.md</span>
+      </p>
+
+      <dl class="fm" data-step="show" data-lines>
+        <div class="fm__rule" aria-hidden="true">---</div>
+        <div><dt>date</dt><dd><time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time></dd></div>
+        {updatedDate && <div><dt>updated</dt><dd><time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time></dd></div>}
+        <div><dt>read</dt><dd>約{minutes}分</dd></div>
+        {tags.length > 0 && (
+          <div>
+            <dt>tags</dt>
+            <dd class="fm__tags">
+              {tags.map((tag) => (
+                <span>#{tag}</span>
+              ))}
+            </dd>
+          </div>
+        )}
+        {draft && <div><dt>draft</dt><dd class="fm__draft">true（本番のサイトには出ません）</dd></div>}
+        <div class="fm__rule" aria-hidden="true">---</div>
+      </dl>
+
+      <h1 class="post__title" data-step="scramble">{title}</h1>
+      <p class="post__lead" data-step="show">{description}</p>
+    </header>
+
+    {
+      toc.length >= 3 && (
+        <nav class="toc glass" aria-label="目次">
+          <p class="toc__label" aria-hidden="true">:Toc</p>
+          <ol>
+            {toc.map((h) => (
+              <li><a href={`#${h.slug}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="post__body glass">
+      <div class="prose prose-lg article-body">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  <p class="post__back">
+    <a href="/posts/" class="link">記事の一覧へ戻る</a>
+  </p>
+
+  <div class="statusline" slot="after" aria-hidden="true">
+    <span class="statusline__mode">NORMAL</span>
+    <span class="statusline__file">posts/{post.id}.md</span>
+    <span class="statusline__ft">markdown</span>
+    <span class="statusline__pct"></span>
+    <span class="statusline__bar"></span>
+  </div>
+</Layout>
+
+<style>
+  .post__head {
+    margin-bottom: 28px;
+  }
+  .post__cmd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Front Matter を YAML のまま見せる */
+  .fm {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .fm div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1ch;
+  }
+  .fm dt {
+    color: var(--pink);
+  }
+  .fm dt::after {
+    content: ":";
+    color: var(--dim);
+  }
+  .fm dd {
+    color: var(--amber);
+  }
+  .fm__rule {
+    color: var(--dim);
+  }
+  .fm__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.2ch;
+  }
+  .fm__tags span {
+    color: var(--violet);
+  }
+  .fm__draft {
+    color: var(--amber);
+  }
+
+  .post__title {
+    margin-top: 22px;
+    font-size: clamp(28px, 6.4vw, 44px);
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .post__lead {
+    margin-top: 14px;
+    color: var(--dim);
+    font-size: 16px;
+  }
+
+  .toc {
+    margin-bottom: 20px;
+    padding: 14px 20px 16px;
+    font-size: 14px;
+  }
+  .toc__label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .toc ol {
+    margin-top: 6px;
+    counter-reset: toc;
+  }
+  .toc li {
+    counter-increment: toc;
+  }
+  .toc a {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    text-decoration: none;
+  }
+  .toc a::before {
+    content: counter(toc) ".";
+    font-family: var(--font-mono);
+    color: var(--dim);
+  }
+  .toc a:hover {
+    color: var(--cyan);
+  }
+
+  .post__body {
+    padding: 28px 18px 36px;
+    background: var(--glass-strong);
+  }
+  @media (min-width: 640px) {
+    .post__body {
+      padding: 44px 52px 52px;
+    }
+  }
+  .post__back {
+    margin-top: 40px;
+  }
+  .post__back a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* vim のステータスライン。読み進んだ割合をスクロールに連動して出す（CSS だけ。対応ブラウザのみ） */
+  .statusline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 26px;
+    padding-right: 12px;
+    background: rgba(10, 12, 24, 0.85);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
+    border-top: 1px solid var(--glass-line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--dim);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .statusline__mode {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: var(--green);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .statusline__file {
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .statusline__ft {
+    margin-left: auto;
+  }
+  .statusline__bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @property --pct {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+  @supports (animation-timeline: scroll()) {
+    .statusline__bar {
+      animation: read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .statusline__pct {
+      animation: read-pct linear both;
+      animation-timeline: scroll(root);
+      counter-reset: pct var(--pct);
+    }
+    .statusline__pct::after {
+      content: counter(pct) "%";
+      color: var(--text);
+    }
+  }
+  @keyframes read-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes read-pct {
+    to {
+      --pct: 100;
+    }
+  }
+</style>
+
+<style is:global>
+  /* 下に固定したステータスラインの分だけ空ける */
+  body:has(.statusline) {
+    padding-bottom: 26px;
+  }
+
+  /* 記事の本文。Markdown から作られるので、ここだけ global で書く */
+  .article-body {
+    font-size: 17px;
+  }
+  .article-body > :first-child {
+    margin-top: 0;
+  }
+  .article-body h2,
+  .article-body h3 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    scroll-margin-top: 72px;
+  }
+  .article-body h2 {
+    margin-top: 2.4em;
+    padding-top: 0.8em;
+    border-top: 1px dashed var(--glass-line);
+    font-size: 1.5em;
+  }
+  .article-body h3 {
+    font-size: 1.2em;
+  }
+  /* Markdown の見出し記号を、うっすら残す */
+  .article-body h2::before,
+  .article-body h3::before {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--violet);
+    margin-right: 0.5ch;
+  }
+  .article-body h2::before {
+    content: "##";
+  }
+  .article-body h3::before {
+    content: "###";
+  }
+  .article-body a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    font-weight: 400;
+  }
+  .article-body a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .article-body ul > li::marker {
+    content: "- ";
+    font-family: var(--font-mono);
+    color: var(--violet);
+  }
+  .article-body ol > li::marker {
+    font-family: var(--font-mono);
+    color: var(--violet);
+  }
+  .article-body :not(pre) > code {
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background: rgba(255, 207, 112, 0.1);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+  .article-body blockquote {
+    border-left: 0;
+    padding-left: 0;
+    font-style: normal;
+    color: var(--dim);
+    display: grid;
+    grid-template-columns: 2ch 1fr;
+  }
+  .article-body blockquote::before {
+    content: ">";
+    font-family: var(--font-mono);
+    color: var(--violet);
+    padding-top: 1.25em;
+  }
+
+  /* コードブロックは、小さなウィンドウにする（右上に言語名） */
+  .article-body pre {
+    position: relative;
+    margin-inline: -4px;
+    padding: 40px 18px 18px;
+    border: 1px solid var(--glass-line);
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .article-body pre::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #ff6b81;
+    box-shadow:
+      15px 0 0 #ffc66b,
+      30px 0 0 #7be3a4;
+  }
+  .article-body pre[data-language]::after {
+    content: attr(data-language);
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .article-body img {
+    border-radius: 8px;
+    border: 1px solid var(--glass-line);
+  }
+  .article-body hr {
+    border: 0;
+    text-align: center;
+  }
+  .article-body hr::after {
+    content: "* * *";
+    font-family: var(--font-mono);
+    color: var(--dim);
+  }
+  .article-body table {
+    font-size: 0.9em;
+  }
+  .article-body th {
+    font-family: var(--font-mono);
+    color: var(--pink);
+  }
+</style>

@@ -1,41 +1,32 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import Section from "@components/Section.astro";
+import PageHeading from "@components/PageHeading.astro";
 ---
 
-<Layout 
-  title="404 Not Found - Koki Miyakubo" 
-  description="お探しのページが見つかりませんでした。"
-  noindex={true}
->
-  <Section title="404" subtitle="ページが見つかりません">
-    <div class="flex flex-col items-center justify-center">
-      <p class="text-base text-gray-600 dark:text-gray-400 text-center max-w-md">
-        申し訳ありません。お探しのページは存在しないか、移動した可能性があります。
-      </p>
-
-      <div class="mt-10">
-        <a
-          href="/"
-          class="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-background-light bg-accent dark:bg-accent-dark rounded-lg hover:bg-accent/80 dark:hover:bg-accent-dark/80 transition-colors duration-200"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-5 h-5 mr-2"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
-            />
-          </svg>
-          HOMEへ戻る
-        </a>
-      </div>
-    </div>
-  </Section>
+<Layout title="ページが見つかりません | techpanda" description="お探しのページが見つかりませんでした。" width="narrow">
+  <PageHeading cwd="~" command="cd ./this-page" title="ページが見つかりません" lead="zsh: no such file or directory: ./this-page" />
+  <p>お探しのページは、存在しないか移動した可能性があります。URL を確かめるか、ホームから探してください。</p>
+  <p class="mt-8">
+    <a href="/" class="button"><span aria-hidden="true">cd ~ </span>ホームへ戻る</a>
+  </p>
 </Layout>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: var(--cyan);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .button:hover {
+    text-decoration: underline;
+  }
+</style>

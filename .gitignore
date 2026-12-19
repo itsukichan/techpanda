@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # othre
 _site-resource/
+
+# yomiyasu の推敲記録
+.yomiyasu/

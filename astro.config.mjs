@@ -17,4 +17,10 @@ export default defineConfig({
     },
   },
   compressHTML: true,
+  // CSS は gzip で 10KB ほどと小さいので HTML に埋め込み、描き始めを待たせない
+  build: { inlineStylesheets: "always" },
+  markdown: {
+    // 記事のコードブロックの配色。サイトの藍色の背景に合わせる
+    shikiConfig: { theme: "tokyo-night" },
+  },
 });
