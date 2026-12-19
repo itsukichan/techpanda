@@ -367,12 +367,23 @@ const toc = headings.filter((h) => h.depth === 2);
   .article-body pre {
     position: relative;
     margin-inline: -4px;
-    padding: 40px 18px 18px;
+    padding: 40px 0 0;
     border: 1px solid var(--glass-line);
     border-radius: 10px;
     font-family: var(--font-mono);
     font-size: 14px;
     line-height: 1.7;
+  }
+  /* 横にスクロールするのは中のコードだけ。ヘッダーは pre に残る */
+  .article-body pre > code {
+    display: block;
+    overflow-x: auto;
+    padding: 0 18px 18px;
+    border-radius: 0 0 10px 10px;
+  }
+  .article-body pre > code:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: -2px;
   }
   .article-body pre::before {
     content: "";
