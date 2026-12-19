@@ -319,10 +319,17 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
     border: 0;
     background: none;
     font: inherit;
-    font-size: 14px;
+    /* iPhone・iPad の Safari は 16px 未満の入力欄にフォーカスすると画面を拡大し、外しても戻らない。
+       指で操作する端末では 16px にする（拡大そのものを禁止すると、拡大して読みたい人が困るので使わない） */
+    font-size: 16px;
     color: var(--text);
     caret-color: var(--pink);
     appearance: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fzf__input {
+      font-size: 14px;
+    }
   }
   .fzf__input::placeholder {
     color: var(--dim);
