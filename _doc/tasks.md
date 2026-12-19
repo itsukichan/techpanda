@@ -24,9 +24,9 @@
 - [x] TechLog へのリンクを消す（ヘッダー・プロフィールから。作品としては残している）
 - [x] デザインの作り直し（2026-12-19。DESIGN.md 2〜4章）
 - [x] 作品の画像を手元に置く（2026-12-19）：3件の画面をキャプチャして `src/assets/works/<作品>/` に WebP で置き、サムネイル（`cover.webp`）も作り直した。microCMS の画像は使わなくなった
-- [ ] 古いサムネイル `src/assets/works/techpanda-2026.png` を消す（どこからも使っていない。エージェントの削除が止められたので所有者が実行）
+- [x] 古いサムネイル `src/assets/works/techpanda-2026.png` を消す（2026-12-20。所有者が実行）
 - [ ] OGP 画像（確認待ち）
-- [ ] 使わなくなった旧部品を消す：`src/components/` の Avatar・Button・Card・ContentDetail・Feed・HamburgerButton・Heading・MainVisual・MobileMenu・NavigationLinks・Profile・Section・SiteLogo・SocialIcon・Tag・Text・ThemeToggleButton、`src/libs/microcms.ts`、`src/styles/cms.css`、`src/types/`、`src/utils/{debounce,styles}.ts`、`src/images/img-mainvisual.jpg`、`public/bg-graphic.jpg`。あわせて `npm uninstall microcms-js-sdk`（エージェントの削除が止められたので所有者の判断待ち）
+- [x] 使わなくなった旧部品を消す（2026-12-20。所有者が実行。使っていなかった `npm-check-updates` も外した。`tsconfig.json` の `@types` の別名も消した）：`src/components/` の Avatar・Button・Card・ContentDetail・Feed・HamburgerButton・Heading・MainVisual・MobileMenu・NavigationLinks・Profile・Section・SiteLogo・SocialIcon・Tag・Text・ThemeToggleButton、`src/libs/microcms.ts`、`src/styles/cms.css`、`src/types/`、`src/utils/{debounce,styles}.ts`、`src/images/img-mainvisual.jpg`、`public/bg-graphic.jpg`。あわせて `npm uninstall microcms-js-sdk`（エージェントの削除が止められたので所有者の判断待ち）
 - [ ] Netlify の環境変数（microCMS の `SERVICE_DOMAIN`・`API_KEY`）は不要になる。消すかは所有者が判断
 
 ## 2. 実装

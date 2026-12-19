@@ -1,41 +1,41 @@
 # techpanda
 
-A personal portfolio built with Astro. The page looks like a terminal: code is typed in an editor, and running it prints the introduction. ASCII-art scenes (a keyboard, a laptop and a globe) animate in the background.
+Astro で作った個人のポートフォリオサイトです。画面はターミナル風で、エディタにコードが打ち込まれ、それを実行すると自己紹介が表示されます。背景ではキーボード・ノートパソコン・地球の ASCII アートが動きます。
 
 https://techpanda.netlify.app/
 
-## Features
+## 特徴
 
-- Posts and works written in Markdown (Astro Content Collections)
-- Terminal-style text animation that keeps the content in the HTML, so it stays readable without JavaScript and with reduced motion
-- ASCII background drawn on a canvas, switched per section
-- Dark theme only. Not indexed by search engines (`noindex`)
+- 記事と作品は Markdown で書く（Astro の Content Collections）
+- ターミナル風の文字のアニメーションは飾りで、中身は最初から HTML にある。JavaScript が動かなくても、動きを減らす設定にしていても読める
+- 背景の ASCII アートは canvas に描き、セクションごとに切り替わる
+- ダークテーマのみ。検索エンジンには載せない（`noindex`）
 
-## Make it yours
+## 自分用に変えるには
 
-Edit `src/site.config.ts`. The site name, URL, your name, role, bio, avatar, links, career and the start and end of the walk on the globe are all read from there.
+`src/site.config.ts` を書き換えます。サイト名・URL・名前・肩書き・紹介文・アバター・リンク・経歴・地球の上を歩く始点と終点は、すべてここから読み込みます。
 
-| What | Where |
+| 変えたいもの | 場所 |
 |---|---|
-| Name, profile, links, career | `src/site.config.ts` |
-| Memo (notes to self) | `src/content/memo/*.md` (copy `_template.md`) |
-| Works | `src/content/works/*.md` |
-| Avatar image | `src/images/` (set the file name in `profile.avatar`) |
-| Colors and fonts | `src/styles/global.css` (see `DESIGN.md`) |
+| 名前・プロフィール・リンク・経歴 | `src/site.config.ts` |
+| 備忘録（自分用のメモ） | `src/content/memo/*.md`（`_template.md` をコピーして書く） |
+| 作品 | `src/content/works/*.md` |
+| アバターの画像 | `src/images/`（ファイル名を `profile.avatar` に書く） |
+| 色とフォント | `src/styles/global.css`（`DESIGN.md` を参照） |
 
-## Commands
+## コマンド
 
-Requires Node.js 24 (`.nvmrc`).
+Node.js 24 が必要です（`.nvmrc`）。
 
-| Command | Action |
+| コマンド | 内容 |
 |---|---|
-| `npm install` | Install dependencies |
-| `npm run dev` | Start the dev server at `localhost:4321` (draft posts are shown) |
-| `npm run build` | Build the site to `./dist/` |
-| `npm run preview` | Preview the build |
+| `npm install` | 依存パッケージを入れる |
+| `npm run dev` | 開発サーバーを `localhost:4321` で起動する（下書きの記事も表示される） |
+| `npm run build` | `./dist/` にサイトを書き出す |
+| `npm run preview` | 書き出したサイトを確認する |
 
-## Stack
+## 使っている技術
 
 - [Astro](https://astro.build/) 5
 - [Tailwind CSS](https://tailwindcss.com/) 3
-- Deployed on Netlify
+- Netlify で公開
