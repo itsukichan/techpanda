@@ -170,7 +170,9 @@ if (motion) {
         enqueue(entry.target as HTMLElement);
       });
     },
-    { threshold: 0.15 }
+    // 割合（threshold: 0.15 など）で決めると、画面より何倍も高い一覧（スマホの備忘録）がいつまでも始まらない。
+    // 上の端が画面の下から15%の線を越えたら始める
+    { threshold: 0, rootMargin: "0px 0px -15% 0px" }
   );
   document.querySelectorAll<HTMLElement>("[data-seq]").forEach((seq) => io.observe(seq));
 
