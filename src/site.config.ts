@@ -53,7 +53,7 @@ export const skills: SkillGroup[] = [
     label: "個人開発",
     items: ["Astro", "Next.js", "React", "TypeScript", "Python", "Tailwind CSS", "Vitest", "GitHub Actions"],
   },
-  { label: "AI", items: ["Claude Code", "Codex CLI", "Antigravity CLI"] },
+  { label: "AI", items: ["Claude Code", "Codex CLI", "Antigravity CLI", "Cursor"] },
   { label: "デザイン", items: ["Figma", "Photoshop", "Illustrator", "XD"] },
   { label: "管理", items: ["Git", "Backlog", "Notion"] },
 ];
