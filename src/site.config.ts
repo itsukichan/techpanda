@@ -52,16 +52,15 @@ export interface Strength {
 export const strengths: Strength[] = [
   {
     title: "大規模サイトを、事故を出さずに速く回す",
-    text: "更新の多い大規模サイトを長く担当し、チームで掲げた「事故ゼロ」に向けて、公開前の検証と動作確認を重ねてきました。",
+    text: "独自 CMS の仕組みを理解したうえで公開前の検証と動作確認を重ね、更新の多い大規模サイトで、チームの「事故ゼロ」の活動に関わってきました。",
   },
   {
     title: "チームが動きやすい仕組みを作る",
-    text: "調べて分かったことは、制作ガイドラインや新人向けの教材にして、次の人が迷わない形で残してきました。",
-    proof: { label: "エージェントのミスは、1回目は書き留め、2回目で仕組みにする", href: "/memo/2026-09-25-harness-mistakes/" },
+    text: "メンバーのスキルと希望を聞いて案件を割り振り、制作ガイドラインや新人向けの教材、社内ルールを、次の人が迷わない形に整えてきました。",
   },
   {
     title: "新しい技術を自分で身につけて、実務に使う",
-    text: "Vue.js は案件に合わせて習得し、実務で使いました。2026年からは AI エージェントを取り入れて開発し、設計と検証は自分で確かめています。",
+    text: "Vue.js は仕事と私生活のあいだに学習の時間を組み込んで身につけ、実務で2年使いました。2026年からは AI エージェントを取り入れて開発し、設計と検証は自分で確かめています。",
     proof: { label: "テックの栞", href: "/works/tech-shiori/" },
   },
 ];
@@ -73,9 +72,14 @@ export interface SkillGroup {
 
 /** 使える技術（経歴のページ。package.json に見立てて出す）。年数などの詳細はスキルシートに任せる */
 export const skills: SkillGroup[] = [
-  { label: "実務", items: ["HTML", "CSS / SCSS", "JavaScript", "TypeScript", "React / Next.js", "Vue.js", "EJS"] },
-  { label: "個人開発", items: ["Astro", "Tailwind CSS", "Python", "Vitest", "GitHub Actions", "Claude Code / Codex CLI"] },
-  { label: "デザイン", items: ["Figma", "Photoshop", "Illustrator"] },
+  {
+    label: "実務",
+    items: ["HTML", "CSS / SCSS", "JavaScript", "jQuery", "TypeScript", "React / Next.js", "Vue.js", "EJS", "PHP", "独自 CMS", "PowerCMS"],
+  },
+  { label: "個人開発", items: ["Astro", "Next.js", "Tailwind CSS", "Vitest", "GitHub Actions"] },
+  { label: "AI", items: ["Claude Code", "Codex CLI", "Cursor"] },
+  { label: "デザイン", items: ["Figma", "Photoshop", "Illustrator", "XD"] },
+  { label: "管理", items: ["Git", "Backlog", "Notion"] },
 ];
 
 export interface Period {
