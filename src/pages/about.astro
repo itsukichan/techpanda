@@ -351,6 +351,12 @@ const sideFrom = toJa(sideProjects[sideProjects.length - 1].from).slice(0, 5);
     font-weight: 700;
     line-height: 1.5;
   }
+  /* 作品へのリンク。見た目は変えずに、押せる範囲だけを上下に広げる（約 45px） */
+  .log__title a {
+    display: inline-block;
+    padding: 10px 0;
+    margin: -10px 0;
+  }
   .log__role {
     font-size: 14px;
     color: var(--dim);

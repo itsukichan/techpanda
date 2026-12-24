@@ -149,6 +149,10 @@ const toc = headings.filter((h) => h.depth === 2);
     gap: 0 1.2ch;
   }
   .fm__tags a {
+    /* 見た目は変えずに、押せる範囲だけを広げる（高さ 23px → 約 43px。となりのタグとは重ならない） */
+    display: inline-block;
+    padding: 10px 4px;
+    margin: -10px -4px;
     color: var(--violet);
     text-decoration: none;
   }
