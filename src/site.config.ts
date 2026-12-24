@@ -72,12 +72,12 @@ export interface SkillGroup {
 
 /** 使える技術（経歴のページ。package.json に見立てて出す）。年数などの詳細はスキルシートに任せる */
 export const skills: SkillGroup[] = [
+  { label: "実務", items: ["HTML", "CSS / SCSS", "JavaScript", "jQuery", "TypeScript", "React / Next.js", "Vue.js", "EJS"] },
   {
-    label: "実務",
-    items: ["HTML", "CSS / SCSS", "JavaScript", "jQuery", "TypeScript", "React / Next.js", "Vue.js", "EJS", "PHP", "独自 CMS", "PowerCMS"],
+    label: "個人開発",
+    items: ["Astro", "Next.js", "React", "TypeScript", "Python", "Tailwind CSS", "Vitest", "GitHub Actions"],
   },
-  { label: "個人開発", items: ["Astro", "Next.js", "Tailwind CSS", "Vitest", "GitHub Actions"] },
-  { label: "AI", items: ["Claude Code", "Codex CLI", "Cursor"] },
+  { label: "AI", items: ["Claude Code", "Codex CLI", "Antigravity CLI"] },
   { label: "デザイン", items: ["Figma", "Photoshop", "Illustrator", "XD"] },
   { label: "管理", items: ["Git", "Backlog", "Notion"] },
 ];
