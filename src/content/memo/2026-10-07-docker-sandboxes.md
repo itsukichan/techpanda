@@ -3,6 +3,7 @@ title: Docker Sandboxes で Claude Code を囲っても、防げないこと
 description: 確認なしで動かすエージェントを microVM に閉じ込める記事を読んだ。囲いの中でも、.gitignore したファイルは読め、許可した宛先には何でも送れる。
 pubDate: 2026-10-07
 tags: [AI, Claude Code, セキュリティ]
+draft: true
 ---
 
 Claude Code には操作のたびの確認を全部飛ばして自律的に動かすオプションがあります。これを Docker Sandboxes の中で動かして、どこまでできてしまうかを試した記事（[freeCodeCamp](https://www.freecodecamp.org/news/claude-code-in-a-docker-sandbox/)、2026-10-06）を読みました。自分では試していないので、読んで分かったことと、自分の使い方に当てはめたことを残します。

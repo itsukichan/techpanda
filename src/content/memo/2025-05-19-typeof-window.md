@@ -3,6 +3,7 @@ title: Next.js の typeof window === 'undefined' は何のためにあるか
 description: Next.js のコードは、サーバーとブラウザの両方で動くことがある。window があるかを確かめるのは、エラーを避けるためだけではない。
 pubDate: 2025-05-19
 tags: [Next.js, JavaScript]
+draft: true
 ---
 
 Next.js のコードを読んでいて、次のような書き方をよく見かけました。

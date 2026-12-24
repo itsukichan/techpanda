@@ -3,6 +3,7 @@ title: Claude Code で「禁止と書いた」と「実際に止まる」は別�
 description: 許可のルールやサンドボックスが、どこまで効くかを公式ドキュメントで1つずつ確かめた。書いたのに効かない設定があった。
 pubDate: 2026-12-17
 tags: [AI, Claude Code, セキュリティ]
+draft: true
 ---
 
 Claude Code の安全の設定をまとめた記事を読みました。分かりやすい整理でしたが、公式ドキュメントへのリンクがなかったので、設定の名前と動きを公式の [Permissions](https://code.claude.com/docs/en/permissions) と [Sandboxing](https://code.claude.com/docs/en/sandboxing) で1つずつ確かめました。以下は 2026-12-17 に確かめた内容です。

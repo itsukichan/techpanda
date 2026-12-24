@@ -11,12 +11,12 @@ const file = `${me}.ts`;
 const home = `~/${site.name}`;
 
 const entries = [
-  { href: "/memo/", label: "memo/", note: "備忘録" },
   { href: "/works/", label: "works/", note: "作品" },
   { href: "/about/", label: "about/", note: "経歴" },
+  { href: "/memo/", label: "memo/", note: "備忘録" },
 ];
 
-const LINES = 12;
+const LINES = 11;
 ---
 
 <Window title={`${me}@${site.name}: ${home} — nvim + zsh`} as="section" class="hero" aria-labelledby="hero-name" data-seq>
@@ -27,8 +27,7 @@ const LINES = 12;
       <div class="editor__tabs"><span class="editor__tab">{file}</span></div>
       <div class="editor__body">
         <ol class="editor__gutter">{Array.from({ length: LINES }, (_, i) => <li>{i + 1}</li>)}</ol>
-        <pre class="editor__code"><code data-step="type" data-speed="16"><span class="tk-com">// 自己紹介を出すだけのプログラム</span>
-<span class="tk-kw">import</span> <span class="tk-pun">{"{"}</span> render <span class="tk-pun">{"}"}</span> <span class="tk-kw">from</span> <span class="tk-str">"./terminal"</span><span class="tk-pun">;</span>
+        <pre class="editor__code"><code data-step="type" data-speed="16"><span class="tk-kw">import</span> <span class="tk-pun">{"{"}</span> render <span class="tk-pun">{"}"}</span> <span class="tk-kw">from</span> <span class="tk-str">"./terminal"</span><span class="tk-pun">;</span>
 
 <span class="tk-kw">const</span> {me} <span class="tk-pun">=</span> <span class="tk-pun">{"{"}</span>
   <span class="tk-key">name</span><span class="tk-pun">:</span> <span class="tk-str">"{profile.name}"</span><span class="tk-pun">,</span>
@@ -43,7 +42,7 @@ const LINES = 12;
       <div class="editor__status">
         <span class="editor__mode">NORMAL</span>
         <span>{file}</span>
-        <span class="editor__pos">typescript  12:14</span>
+        <span class="editor__pos">typescript  11:14</span>
       </div>
     </div>
 
@@ -54,14 +53,14 @@ const LINES = 12;
       </p>
       <div class="term__out">
         <h1 id="hero-name" class="name" data-step="scramble">{profile.name}</h1>
-        <p class="role" data-step="show" data-ms="80">{profile.role}<span class="role__at"> @ {profile.location}</span></p>
+        <p class="role" data-step="show" data-ms="80">{profile.role}</p>
         <p class="profile" data-step="show" data-ms="200">{profile.bio}</p>
       </div>
 
       <!-- 次のプロンプトは、前のコマンドの出力が出終わってから現れる（本物のシェルと同じ） -->
       <p class="term__line" aria-hidden="true" data-step="show" data-ms="450">
         <span class="ps1"><span class="ps1-path">{home}</span> <span class="ps1-branch">main</span> <span class="ps1-mark">❯</span></span>
-        <span data-step="type" data-speed="40">ls ~</span>
+        <span data-step="type" data-speed="40">ls</span>
       </p>
       <nav aria-label="サイトの中身">
         <ul class="entries" data-step="show" data-lines>
@@ -182,7 +181,7 @@ const LINES = 12;
   }
   .editor__mode {
     padding: 3px 10px;
-    background: var(--cyan);
+    background: var(--green);
     color: var(--ink);
     font-weight: 700;
   }
@@ -231,9 +230,6 @@ const LINES = 12;
   .role {
     margin-top: 10px;
     color: var(--pink);
-  }
-  .role__at {
-    color: var(--dim);
   }
   .profile {
     margin-top: 14px;

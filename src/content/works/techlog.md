@@ -2,7 +2,6 @@
 title: TechLog
 description: 「技術の道をテクテク進みながら、ログを積み重ねる。」技術ブログ。CSS・Astro・Next.js で学んだことを記事にした
 releaseDate: 2025-02-20
-url: https://techlogwalk.vercel.app
 stack: [Next.js, Tailwind CSS, microCMS, HubSpot]
 cover: ../../assets/works/techlog/cover.webp
 coverAlt: TechLog のトップ画面。パソコンとスマートフォンで、コードの写真の上に足跡のロゴとサイト名が出ている
@@ -30,7 +29,7 @@ shots:
 
 <!-- 2026-12-19 に旧サイトのビルド（dist/works/g16fd9y27-x）から移した -->
 
-「技術の道をテクテク進みながら、ログを積み重ねる。」をキャッチコピーにした技術ブログです。ロゴは足跡の形にしました。
+「技術の道をテクテク進みながら、ログを積み重ねる。」をキャッチコピーにした技術ブログです。ロゴは足跡の形にしました。2026年12月に公開を終え、記事を書く場所は今の techpanda の備忘録にまとめました。当時の画面をキャプチャで残しています。
 
 ## 作ったもの
 

@@ -3,9 +3,9 @@
 import { site } from "../site.config";
 const links = [
   { href: "/", no: 0, label: "home", name: "ホーム" },
-  { href: "/memo/", no: 1, label: "memo", name: "備忘録" },
-  { href: "/works/", no: 2, label: "works", name: "作品" },
-  { href: "/about/", no: 3, label: "about", name: "経歴" },
+  { href: "/works/", no: 1, label: "works", name: "作品" },
+  { href: "/about/", no: 2, label: "about", name: "経歴" },
+  { href: "/memo/", no: 3, label: "memo", name: "備忘録" },
 ];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
@@ -108,6 +108,12 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     }
     .tmux__session {
       padding: 0 8px;
+    }
+  }
+  /* 320px 前後では4つの窓が入りきらないので、セッション名も省く（ホームへは home で戻れる） */
+  @media (max-width: 359px) {
+    .tmux__session {
+      display: none;
     }
   }
 </style>

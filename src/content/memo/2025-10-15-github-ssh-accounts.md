@@ -3,6 +3,7 @@ title: GitHub のアカウントを2つ、SSH で使い分ける
 description: 仕事用と個人用のように GitHub のアカウントが2つあると、どの鍵で入るかを決めないと認証に失敗する。~/.ssh/config に Host を分けて書く。
 pubDate: 2025-10-15
 tags: [GitHub, Git]
+draft: true
 ---
 
 GitHub のアカウントを2つ使うことになり、SSH の設定でつまずいたので、手順と失敗したところを残します。
