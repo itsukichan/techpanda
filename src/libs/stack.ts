@@ -7,4 +7,8 @@ export const stackLinks: Record<string, string> = {
   TypeScript: "https://www.typescriptlang.org/",
   microCMS: "https://microcms.io/",
   HubSpot: "https://www.hubspot.com/",
+  Vitest: "https://vitest.dev/",
+  "GitHub Actions": "https://github.com/features/actions",
+  "Cloudflare Workers": "https://workers.cloudflare.com/",
+  Netlify: "https://www.netlify.com/",
 };

@@ -3,6 +3,7 @@ title: PWA に要るものと、Service Worker の一生
 description: PWA は、Web サイトにアプリのような機能を足す仕組み。要るのは Service Worker とマニフェストと HTTPS で、Service Worker は install・activate・fetch の順に動く。
 pubDate: 2025-12-19
 tags: [PWA, JavaScript]
+draft: true
 ---
 
 PWA（Progressive Web Apps）について調べました。アプリを作る道具の Capacitor と比べていて、何が違うのかがはっきりしなかったのがきっかけです。

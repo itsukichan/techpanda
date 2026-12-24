@@ -6,10 +6,10 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="footer__inner">
     <p class="footer__exit" aria-hidden="true"><span class="ps1"><span class="ps1-mark">❯</span></span> exit</p>
-    <ul class="footer__links">
+    {(links.github || links.source) && <ul class="footer__links">
       {links.github && <li><a class="footer__link" href={links.github} rel="noopener noreferrer">GitHub</a></li>}
       {links.source && <li><a class="footer__link" href={links.source} rel="noopener noreferrer">ソースコード</a></li>}
-    </ul>
+    </ul>}
     <p class="footer__copy">&copy; {year} {profile.name}</p>
   </div>
 </footer>

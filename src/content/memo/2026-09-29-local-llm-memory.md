@@ -3,6 +3,7 @@ title: ローカル LLM に要るメモリは、モデルの大きさだけで�
 description: モデルのファイルが 20GB なら 20GB で足りる、ではない。KV キャッシュと一時領域が要り、速さは容量より帯域で決まる。
 pubDate: 2026-09-29
 tags: [AI, ローカルLLM]
+draft: true
 ---
 
 今は Claude などをクラウドで使っていて、手元で LLM は動かしていません。いつか試すときのために、npaka さんのメモリの基礎解説（[note](https://note.com/npaka/n/n0ee92a316be3)、2026-09-27）を読み、自分の Mac に当てはめて考えました。

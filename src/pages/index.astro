@@ -4,30 +4,15 @@ import TerminalHero from "@components/TerminalHero.astro";
 import PostList from "@components/PostList.astro";
 import WorkCard from "@components/WorkCard.astro";
 import { getPosts, getWorks } from "@libs/content";
-import { career } from "../site.config";
+import { profile } from "../site.config";
 
 const allPosts = await getPosts();
 const posts = allPosts.slice(0, 3);
 const works = (await getWorks()).slice(0, 2);
-const latest = career[career.length - 1];
 ---
 
 <Layout>
   <TerminalHero />
-
-  <section class="block" aria-labelledby="recent-posts" data-seq data-bg="typing">
-    <p class="block__cmd" aria-hidden="true">
-      <span class="ps1"><span class="ps1-path">~</span> <span class="ps1-mark">❯</span></span>
-      <span data-step="type" data-speed="26">ls -t memo | head -3</span>
-    </p>
-    <div class="block__head" data-step="show" data-ms="60">
-      <h2 id="recent-posts" class="block__title">最近の備忘録</h2>
-      <a href="/memo/" class="block__more link">備忘録をすべて見る</a>
-    </div>
-    <div data-step="show">
-      <PostList posts={posts} total={allPosts.length} headingLevel={3} />
-    </div>
-  </section>
 
   <section class="block" aria-labelledby="recent-works" data-seq data-bg="laptop">
     <p class="block__cmd" aria-hidden="true">
@@ -56,8 +41,22 @@ const latest = career[career.length - 1];
     </div>
     <a href="/about/" class="glass headlog" data-step="show">
       <span class="headlog__hash" aria-hidden="true">HEAD</span>
-      <span class="headlog__msg">{latest.date.slice(0, 4)}年{Number(latest.date.slice(5))}月から、{latest.title}で{latest.role}として働いています</span>
+      <span class="headlog__msg">{profile.headline}</span>
     </a>
+  </section>
+
+  <section class="block" aria-labelledby="recent-posts" data-seq data-bg="typing">
+    <p class="block__cmd" aria-hidden="true">
+      <span class="ps1"><span class="ps1-path">~</span> <span class="ps1-mark">❯</span></span>
+      <span data-step="type" data-speed="26">ls -t memo | head -3</span>
+    </p>
+    <div class="block__head" data-step="show" data-ms="60">
+      <h2 id="recent-posts" class="block__title">最近の備忘録</h2>
+      <a href="/memo/" class="block__more link">備忘録をすべて見る</a>
+    </div>
+    <div data-step="show">
+      <PostList posts={posts} total={allPosts.length} headingLevel={3} />
+    </div>
   </section>
 </Layout>
 

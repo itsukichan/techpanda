@@ -3,6 +3,7 @@ title: "@starting-style で、表示の切り替えに CSS だけで動きをつ
 description: display:none から表示に切り替える要素に、JavaScript なしで入退場の動きをつける方法。
 pubDate: 2026-12-05
 tags: [CSS]
+draft: true
 ---
 
 `display: none` から表示に切り替えた要素には、これまで CSS の transition で動きをつけられませんでした。表示した瞬間には「変化する前の状態」が無いからです。

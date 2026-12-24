@@ -3,6 +3,7 @@ title: Dependabot のアラートを待たずに、GHSA を自分で確かめる
 description: Dependabot のアラートが出るのは、脆弱性が GitHub Advisory Database にレビュー済みで載ってから。公表された直後の数日は出ないことがある。
 pubDate: 2026-10-24
 tags: [セキュリティ, GitHub]
+draft: true
 ---
 
 Next.js の脆弱性が公表されたのに Dependabot のアラートが出ない、という疑問を API で追った記事（[ラッコ株式会社、Zenn](https://zenn.dev/rakko_inc/articles/dependabot-cve-to-pr-flow)）を読みました。「公表された」と「自分のリポジトリに知らせが届いた」は別だ、と覚えておくための備忘録です。

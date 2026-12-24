@@ -3,6 +3,7 @@ title: Astro の Content Collections で、記事を Markdown で書けるよう
 description: microCMS から Markdown に移したときの手順と、下書きを本番に出さない仕組み。
 pubDate: 2026-12-18
 tags: [Astro, Markdown]
+draft: true
 ---
 
 ポートフォリオを作り直すにあたって、記事と作品の置き場所を microCMS から Markdown に移しました。API キーが要らなくなり、ビルドが外部のサービスに左右されなくなります。

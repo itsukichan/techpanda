@@ -3,6 +3,7 @@ title: favicon の ICO を、PNG から手で組み立てる
 description: ICO は、小さな見出しのあとに PNG を並べただけの形にできる。変換の道具を入れずに、16・32・48px の PNG から favicon.ico を作った。
 pubDate: 2026-12-19
 tags: [Node.js, HTML]
+draft: true
 ---
 
 サイトの favicon を作り直しました。ロゴを SVG で描き、そこから `favicon.svg`、`favicon.ico`、iPhone のホーム画面用の `apple-touch-icon.png` を作っています。PNG は sharp で書き出せますが、ICO を作るために道具を増やしたくなかったので、ファイルの形を調べて自分で組み立てました。
