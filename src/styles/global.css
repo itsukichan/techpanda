@@ -7,8 +7,8 @@
   :root {
     color-scheme: dark;
     --ink: #0a0c18;
-    --glass: rgba(14, 16, 32, 0.68);
-    --glass-strong: rgba(12, 14, 28, 0.82);
+    --glass: rgba(14, 16, 32, 0.45);
+    --glass-strong: rgba(12, 14, 28, 0.45);
     --glass-line: rgba(255, 255, 255, 0.09);
     --glass-hi: rgba(255, 255, 255, 0.16);
     --text: #e8e6f3;
@@ -20,7 +20,7 @@
     --green: #8ee6a8;
     --font-mono: "JetBrains Mono", "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
     --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", sans-serif;
-    --blur: blur(18px) saturate(160%);
+    --blur: blur(4px) saturate(160%);
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
@@ -50,6 +50,19 @@
     background:
       repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
       radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  }
+  /* スマホ：iOS 26 の Safari は、固定した要素を上下のバーの裏に描かない（スクロールする中身は描く）。
+     そのため走査線と影が、バーの線で切れて見えた。
+     - 走査線は同じ模様のくり返しなので、固定せずページ全体に敷き、中身と一緒にスクロールさせる（見た目は変わらない）
+     - 影は画面の四隅に合わせるものなので、スマホでは付けない */
+  @media (pointer: coarse) {
+    body {
+      position: relative;
+    }
+    body::after {
+      position: absolute;
+      background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+    }
   }
 
   h1, h2, h3 {
@@ -92,8 +105,9 @@
       0 0 0 1px rgba(0, 0, 0, 0.25);
   }
   @supports not (backdrop-filter: blur(1px)) {
+    /* ぼかせないブラウザでは、後ろの文字が本文と混ざらないよう濃くする */
     .glass {
-      background: var(--glass-strong);
+      background: rgba(12, 14, 28, 0.85);
     }
   }
 
@@ -169,7 +183,7 @@ html.motion [data-step="scramble"]:not(.is-on) {
   opacity: 0;
 }
 html.motion [data-step="show"].is-on {
-  animation: print-in 0.3s var(--ease-out);
+  animation: print-in 0.5s var(--ease-out);
 }
 @keyframes print-in {
   from {
@@ -187,8 +201,8 @@ html.motion [data-print].is-printed > * {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.25s var(--ease-out),
-    transform 0.25s var(--ease-out);
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
   /* 長い一覧でも出し終わるまで待たせないよう、遅らせるのは12行目まで */
   transition-delay: calc(min(var(--i, 0), 12) * var(--line-ms, 55ms));
 }
