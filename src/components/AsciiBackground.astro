@@ -14,7 +14,10 @@
 <style>
   .bg-wrap {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100lvh;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
@@ -23,6 +26,15 @@
     background:
       radial-gradient(40vmax 30vmax at 78% 42%, rgba(121, 224, 238, 0.07), transparent 70%),
       radial-gradient(36vmax 28vmax at 18% 88%, rgba(255, 154, 193, 0.05), transparent 70%);
+  }
+  /* スマホ：iOS 26 の Safari は、固定した要素を下のツールバーの裏に描かない（スクロールする中身は描く）。
+     背景（絵と色の光）がツールバーの上の線でぷつっと切れて見えないよう、そこへ向けて薄くしていく。
+     sticky にしてツールバーの裏まで描かせる案も試したが、ページの終わりで切れ、光の色も途切れて見えた（2026-12-24） */
+  @media (pointer: coarse) {
+    .bg-wrap {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100svh - 200px), transparent calc(100svh - 40px));
+      mask-image: linear-gradient(to bottom, #000 calc(100svh - 200px), transparent calc(100svh - 40px));
+    }
   }
   .bg {
     position: absolute;
@@ -50,14 +62,15 @@
     mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
   }
   @media (max-width: 767px) {
-    /* スマホでは画面の下に置き、上の見出しと重ならないようにする */
+    /* スマホでは、見えている範囲（ツールバーを除いた高さ）の真ん中より少し下（60%）に置く。それより下げると、下の端で薄くする範囲に入る。
+       下に置くと、横長で低いキーボードやパソコンが、下の端で薄くする範囲に入って見えなかった。
+       ウィンドウは半透明なので、後ろで動くのが透けて見える。大きさは、キーボードが画面の幅に収まるまで */
     .bg {
-      top: auto;
-      bottom: -8vh;
+      top: 60svh;
       right: auto;
       left: 50%;
-      transform: translateX(-50%);
-      font-size: clamp(5px, 1.55vw, 10px);
+      transform: translate(-50%, -50%);
+      font-size: clamp(5px, 1.65vw, 11px);
       opacity: 0.6;
     }
   }

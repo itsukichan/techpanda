@@ -77,10 +77,33 @@ const toc = headings.filter((h) => h.depth === 2);
     <span class="statusline__mode">NORMAL</span>
     <span class="statusline__file">memo/{post.id}.md</span>
     <span class="statusline__ft">markdown</span>
-    <span class="statusline__pct"></span>
+    <span class="statusline__pct" data-read-pct></span>
     <span class="statusline__bar"></span>
   </div>
 </Layout>
+
+<script>
+  // 読んだ割合の数字。CSS の整数アニメーションは Safari で 0 か 100 にしかならなかったので、数字だけは JS で出す
+  // （下の細いバーは CSS のまま）
+  const pct = document.querySelector<HTMLElement>("[data-read-pct]");
+  if (pct) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+      pct.textContent = `${Math.round(ratio * 100)}%`;
+    };
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+</script>
 
 <style>
   .post__head {
@@ -249,34 +272,18 @@ const toc = headings.filter((h) => h.depth === 2);
     transform-origin: left;
     transform: scaleX(0);
   }
-  @property --pct {
-    syntax: "<integer>";
-    inherits: false;
-    initial-value: 0;
+  .statusline__pct {
+    color: var(--text);
   }
   @supports (animation-timeline: scroll()) {
     .statusline__bar {
       animation: read-progress linear both;
       animation-timeline: scroll(root);
     }
-    .statusline__pct {
-      animation: read-pct linear both;
-      animation-timeline: scroll(root);
-      counter-reset: pct var(--pct);
-    }
-    .statusline__pct::after {
-      content: counter(pct) "%";
-      color: var(--text);
-    }
   }
   @keyframes read-progress {
     to {
       transform: scaleX(1);
-    }
-  }
-  @keyframes read-pct {
-    to {
-      --pct: 100;
     }
   }
 </style>

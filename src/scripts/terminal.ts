@@ -115,8 +115,11 @@ function show(el: HTMLElement) {
     // 1行ごとの間隔（data-line-ms。既定は 55ms）
     if (el.dataset.lineMs) el.style.setProperty("--line-ms", `${el.dataset.lineMs}ms`);
     el.setAttribute("data-print", "");
-    // 次のフレームで is-printed を付け、transition を効かせる
-    requestAnimationFrame(() => el.classList.add("is-printed"));
+    // 隠した状態（opacity: 0）を一度確定させてから is-printed を付け、transition を効かせる。
+    // requestAnimationFrame 1回だけだと、同じフレームで2つの変化がまとめて計算され、
+    // フェードせずにパッと出ることがある（スマホの Safari でそう見えたと、所有者から指摘があった）
+    void el.getBoundingClientRect();
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-printed")));
   }
   el.classList.add("is-on");
 }
@@ -141,7 +144,7 @@ async function run(seq: HTMLElement) {
       show(step);
       // 1行ずつ出すものは、最後の行が出終わるまで待ってから次へ進む
       const lines = step.hasAttribute("data-lines") ? step.children.length : 0;
-      await sleep(lines ? lines * Number(step.dataset.lineMs ?? 55) + 250 : Number(step.dataset.ms ?? 120));
+      await sleep(lines ? lines * Number(step.dataset.lineMs ?? 55) + 500 : Number(step.dataset.ms ?? 120));
     } else if (kind === "wait") await sleep(Number(step.dataset.ms ?? 300));
   }
   seq.classList.add("is-done");
