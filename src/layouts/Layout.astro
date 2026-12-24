@@ -27,7 +27,8 @@ const {
   description = site.description,
   ogTitle,
   ogDescription,
-  ogImage,
+  // 共有したときの画像。既定は public/og.png（1200×630。トップのウィンドウに名前と肩書きを入れたもの。2026-12-24 に仮で作った）
+  ogImage = "/og.png",
   ogType = "website",
   noindex = site.noindex,
   width = "wide",
@@ -62,6 +63,13 @@ const metaDescription = ogDescription ?? description;
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     {ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).toString()} />}
+    {ogImage === "/og.png" && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${profile.name}（${profile.role}）。ターミナルの画面に名前と肩書きが出ている`} />
+      </>
+    )}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
