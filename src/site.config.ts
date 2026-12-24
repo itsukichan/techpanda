@@ -41,30 +41,6 @@ export const links = {
   source: "",
 };
 
-export interface Strength {
-  title: string;
-  text: string;
-  /** 強みの裏づけになる作品や記事（サイトの中のリンク） */
-  proof?: { label: string; href: string };
-}
-
-/** 強み（経歴のページ）。text は1〜2文に収める。スキルシートの自己PRを、ポートフォリオの口調（どう働くか）に直したもの。顧客が推測できる言葉は書かない */
-export const strengths: Strength[] = [
-  {
-    title: "大規模サイトを、事故を出さずに速く回す",
-    text: "独自 CMS の仕組みを理解したうえで公開前の検証と動作確認を重ね、更新の多い大規模サイトで、チームの「事故ゼロ」の活動に関わってきました。",
-  },
-  {
-    title: "チームが動きやすい仕組みを作る",
-    text: "メンバーのスキルと希望を聞いて案件を割り振り、制作ガイドラインや新人向けの教材、社内ルールを、次の人が迷わない形に整えてきました。",
-  },
-  {
-    title: "新しい技術を自分で身につけて、実務に使う",
-    text: "Vue.js は仕事と私生活のあいだに学習の時間を組み込んで身につけ、実務で2年使いました。2026年からは AI エージェントを取り入れて開発し、設計と検証は自分で確かめています。",
-    proof: { label: "テックの栞", href: "/works/tech-shiori/" },
-  },
-];
-
 export interface SkillGroup {
   label: string;
   items: string[];

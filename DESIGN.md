@@ -99,7 +99,7 @@
 | `/memo/[slug]` | 上に Front Matter を YAML のまま、本文はすりガラスの上で読みやすい組版（見出しに `##` をうっすら）、下に vim のステータスライン（読んだ割合） | 記事は Markdown で書くので |
 | `/works` | 作品ごとに1枚のウィンドウ（`~/works/<名前>`）。技術は配列で表示 | |
 | `/works/[id]` | man ページ（NAME・SYNOPSIS・PREVIEW・DESCRIPTION・SCREENSHOTS・STACK・RELEASED）。使った道具は STACK だけに書き、本文に「Crafted with」は置かない。STACK のチップは `src/libs/stack.ts` にある名前なら公式サイトへのリンクになる。SCREENSHOTS は広い画面で2列、スマートフォンの画面は空いたマスに入る。上下の端の `NAME(1)` の行は置かない（所有者の指摘で外した） | 作品の説明書 |
-| `/about` | `whoami` で始め、セクションごとにコマンドを打ってその出力として見せる。プロフィール → 強み（`cat strengths.md`。各強みに裏づけの作品・記事へのリンク）→ 技術（`cat package.json`）→ 仕事 → 個人開発 → それ以前（`git log --oneline --before=2015`）の順。仕事は `git log main` で、在籍（現在）の下に案件を `├─` で並べる。個人開発は別の窓 `git log side-project` に分け、フリーに見えないようにする（2026-12-23）。コミット番号は飾り。ウィンドウの枠 → ログ1件ずつ（0.18 秒おき）の順に出す | 経歴＝時系列の記録 |
+| `/about` | `whoami` で始め、セクションごとにコマンドを打ってその出力として見せる。プロフィール → 技術（`cat package.json`）→ 仕事 → 個人開発 → それ以前（`git log --oneline --before=2015`）の順。仕事は `git log main` で、在籍（現在）の下に案件を `├─` で並べる。個人開発は別の窓 `git log side-project` に分け、フリーに見えないようにする（2026-12-23）。コミット番号は飾り。ウィンドウの枠 → ログ1件ずつ（0.18 秒おき）の順に出す | 経歴＝時系列の記録 |
 | `/404` | `zsh: no such file or directory` | |
 
 - ナビの文字は普通のリンクで、読み上げでは「memo（備忘録）」のように日本語も読む
