@@ -35,8 +35,8 @@ export const profile = {
 };
 
 export const links = {
-  /** フッターの「GitHub」。空の文字列にすると出ない（プロフィールを整えるまで外している） */
-  github: "",
+  /** フッターの「GitHub」。空の文字列にすると出ない */
+  github: "https://github.com/itsukichan",
   /** フッターの「ソースコード」。空の文字列にすると出ない（リポジトリを整えるまで外している） */
   source: "",
 };
