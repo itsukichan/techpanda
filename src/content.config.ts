@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 // 記事（備忘録）。src/content/memo/*.md
 // ファイル名がそのまま URL になる（例: 2026-12-20-hello.md → /memo/2026-12-20-hello/）
@@ -24,12 +25,12 @@ const works = defineCollection({
       title: z.string(),
       description: z.string(),
       releaseDate: z.coerce.date(),
-      url: z.string().url().optional(),
+      url: z.url().optional(),
       stack: z.array(z.string()).default([]),
       // 手元の画像（src/assets/works/ に置いて相対パスで指す）を優先する
       cover: image().optional(),
       // 手元に無いときは、画像の URL を直接指す（旧サイトの microCMS の画像など）
-      coverUrl: z.string().url().optional(),
+      coverUrl: z.url().optional(),
       coverAlt: z.string().optional(),
       // 画面のキャプチャ。詳細ページの SCREENSHOTS に並ぶ（mobile: true はスマートフォンの縦長の画面）
       // 先頭のパソコンの画面は、背景のパソコンにも映る

@@ -68,6 +68,6 @@
 - [x] 名前・経歴などを `src/site.config.ts` に集める（所有者の依頼）
 - [x] Node を 24 系に決める（`.nvmrc`・`package.json` の `engines`）。Netlify の既存のサイトは最初の版に固定されたままなので、`.nvmrc` で上書きする
 - [x] 依存パッケージの脆弱性を直す。`npm audit fix` で Astro を 5.18.2 に上げ、sharp は `overrides` で 0.35.6 にした（36件 → 11件）
-- [ ] 残りの 11 件（Astro 本体・zod・esbuild・svgo など）は Astro 7 に上げないと直らない。Tailwind の連携（`@astrojs/tailwind`）の作り直しを伴うので、別の作業にする。ビルドのときだけ動く道具か、このサイトが使っていない機能（`define:vars`・Server Islands）の指摘
+- [x] （2026-12-26 に Astro 7.5.3 へ更新。残る指摘は `_doc/decisions.md`）残りの 11 件（Astro 本体・zod・esbuild・svgo など）は Astro 7 に上げないと直らない。Tailwind の連携（`@astrojs/tailwind`）の作り直しを伴うので、別の作業にする。ビルドのときだけ動く道具か、このサイトが使っていない機能（`define:vars`・Server Islands）の指摘
 - [ ] 公開したら、Netlify のビルドのログで Node が 24 系になっているかを見る- [x] 記事ページ（公開前は下書きで測れていなかった）も含め、全15ページを Lighthouse で測り直した。直したこと: コードのコメントの色のコントラスト、Front Matter の `<dl>` の作り、文字化けと打鍵の演出で下の要素が動く問題（タイトルの高さを固定・カーソルを行の幅に数えない）。結果はモバイルで全ページ Performance 99〜100・Accessibility 100・Best Practices 100
 
